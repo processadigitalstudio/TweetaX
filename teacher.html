@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel docente · TweetaX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/tweetax.css">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer"></aside>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/units/e1u1.js"></script>
+<script>
+(function () {
+  const { h, esc, toast, initials } = UI; const U = window.UNIT; const C = window.TWEETAX_CONFIG;
+  document.body.prepend(UI.topbar("teacher", "Panel docente · Electiva 1 · Grupo 01"));
+  const acts = U.blocks.flatMap(b => b.activities);
+  const get = id => Store.act(U.id, id);
+  const sim = get("sim1"), wr = get("w1"), sp = get("sp1"), pr = get("pr1");
+  const myDone = acts.filter(a => get(a.id)).length;
+  const last = Store.get("lastActivity");
+  const me = {
+    me: true, name: (pr && pr.data && pr.data.name) || C.studentName, progress: Math.round(100 * myDone / acts.length),
+    minutes: Math.round(Store.get(`units.${U.id}.seconds`, 0) / 60), sim: sim && sim.grade, mission: sim && sim.mission && Object.values(sim.mission).every(Boolean),
+    writing: wr && wr.grade, speaking: sp && sp.grade, days: last ? Math.floor((Date.now() - last) / 864e5) : null
+  };
+  const R = (a, b) => Math.round((a + Math.random() * (b - a)) * 10) / 10;
+  const demo = [
+    ["Andrés Martínez", 100, 142, 4.6, true, 4.3, 4.1, 0], ["Camila Herrera", 100, 151, 4.2, true, 4.5, 3.9, 1], ["Juan David Rojas", 86, 118, 3.8, true, 3.6, null, 2],
+    ["Laura Castillo", 100, 133, 4.8, true, 4.7, 4.6, 0], ["Sebastián Torres", 57, 74, 3.1, false, null, null, 4], ["María José Pérez", 100, 160, 4.0, true, 4.1, 4.2, 1],
+    ["Daniela Gómez", 29, 38, null, false, null, null, 9], ["Santiago Ruiz", 71, 96, 3.5, false, 3.2, null, 3], ["Valeria Ortega", 100, 128, 4.4, true, 4.0, 4.4, 0],
+    ["Mateo Jiménez", 14, 20, null, false, null, null, 12], ["Isabella Mendoza", 93, 125, 4.1, true, 3.9, 3.7, 1], ["Nicolás Díaz", 100, 139, 3.9, true, 3.8, 3.5, 2],
+    ["Sara Vargas", 64, 81, 3.6, true, null, null, 5], ["Tomás Cárdenas", 0, 0, null, false, null, null, 15]
+  ].map(([name, progress, minutes, sim, mission, writing, speaking, days]) => ({ name, progress, minutes, sim, mission, writing, speaking, days }));
+  const rows = [me, ...demo];
+  const approved = Store.get("teacher.approved", {});
+  const g = v => v == null ? "–" : v.toFixed(1);
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+  const pending = rows.filter(r => (r.sim != null || r.writing != null || r.speaking != null) && !approved[r.name]).length;
+  const alerts = rows.filter(r => r.days != null && r.days >= 7);
+  const kpi = (v, l) => h("div", { class: "card kpi" }, h("div", { class: "v" }, v), h("div", { class: "l" }, l));
+  const tbody = h("tbody");
+  rows.forEach(r => {
+    const status = r.days == null ? h("span", { class: "pill" }, "Sin iniciar")
+      : r.days >= 7 ? h("span", { class: "pill bad" }, `⚠ Inactivo ${r.days} días`)
+      : r.progress === 100 ? h("span", { class: "pill ok" }, "Unidad completa") : h("span", { class: "pill gold" }, "En curso");
+    tbody.append(h("tr", { class: r.me ? "me" : "", onclick: () => open(r) },
+      h("td", {}, h("div", { class: "row" }, h("div", { class: "avatar sm", style: `background:${r.me ? "var(--gold)" : "var(--olive-500)"}` }, initials(r.name)), h("div", {}, h("b", {}, r.name), r.me ? h("div", { class: "small muted" }, "Este dispositivo · datos reales") : null))),
+      h("td", { style: "min-width:120px" }, h("div", { class: "bar" }, h("i", { style: `width:${r.progress}%` })), h("span", { class: "small muted" }, r.progress + "%")),
+      h("td", {}, r.minutes ? UI.fmtMin(r.minutes) : "–"),
+      h("td", {}, g(r.sim), r.sim != null ? h("span", { class: "small " + (r.mission ? "" : "muted") }, r.mission ? " 🎯" : " ✗") : null),
+      h("td", {}, g(r.writing)), h("td", {}, g(r.speaking)),
+      h("td", {}, status),
+      h("td", {}, approved[r.name] ? h("span", { class: "pill ok" }, "Aprobada") : (r.sim != null ? h("span", { class: "pill gold" }, "Por aprobar") : "–"))));
+  });
+  const app = document.getElementById("app");
+  app.append(
+    h("div", { class: "uhead" }, h("div", {}, h("div", { class: "eyebrow", style: "color:var(--olive-500);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase" }, "Panel docente · Business English Foundations"),
+      h("h1", { style: "margin:4px 0" }, "Grupo 01 · Unidad 1"), h("div", { class: "muted" }, "Seguimiento del trabajo autónomo, notas sugeridas por la IA y alertas.")),
+      h("div", { class: "row" }, h("button", { class: "btn ghost", onclick: csv }, "⬇ Exportar notas (CSV)"))),
+    h("div", { class: "kpis" },
+      kpi(`${rows.filter(r => r.days != null && r.days < 7).length} / ${rows.length}`, "Estudiantes activos esta semana"),
+      kpi(Math.round(avg(rows.map(r => r.progress))) + "%", "Avance promedio en la unidad 1"),
+      kpi(Math.round(100 * rows.filter(r => r.mission).length / rows.length) + "%", "Misiones logradas en la simulación"),
+      kpi("1.248 / 2.000", "Licencias activadas este año")),
+    alerts.length ? h("div", { class: "card pad", style: "margin-bottom:20px;border-color:#F0CFC9" },
+      h("h3", {}, `⚠ ${alerts.length} alertas de inactividad`),
+      ...alerts.map(r => h("div", { class: "row", style: "justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line-2)" }, h("span", {}, h("b", {}, r.name), ` · ${r.days} días sin actividad · avance ${r.progress}%`),
+        h("button", { class: "btn sm ghost", onclick: (e) => { e.currentTarget.textContent = "✓ Recordatorio enviado"; e.currentTarget.disabled = true; toast(`Correo de recordatorio enviado a ${r.name} (simulado)`); } }, "Enviar recordatorio")))) : null,
+    h("div", { class: "card", style: "overflow-x:auto" }, h("table", { class: "tt" },
+      h("thead", {}, h("tr", {}, ...["Estudiante", "Avance U1", "Tiempo", "Simulación", "Writing", "Speaking", "Estado", "Nota"].map(t => h("th", {}, t)))), tbody)),
+    h("p", { class: "small muted", style: "margin-top:10px" }, `${pending} estudiantes con notas por aprobar. La fila resaltada muestra los datos reales de quien hizo la unidad en este navegador; las demás filas son datos ficticios de demostración.`),
+    h("button", { class: "btn sm ghost", style: "margin-top:6px", onclick: () => { if (confirm("¿Borrar el progreso de este navegador para empezar la demo de cero?")) { Store.reset(); location.reload(); } } }, "Reiniciar demo en este navegador"));
+  app.after(UI.footer());
+
+  const drawer = document.getElementById("drawer"), shade = document.getElementById("shade");
+  const close = () => { drawer.classList.remove("open"); shade.classList.remove("open"); };
+  shade.onclick = close;
+  function open(r) {
+    drawer.innerHTML = "";
+    const sec = (t, ...k) => h("div", { style: "margin-top:18px" }, h("h4", {}, t), ...k);
+    drawer.append(h("div", { class: "row", style: "justify-content:space-between" }, h("div", { class: "row" }, h("div", { class: "avatar lg", style: "background:var(--olive-500)" }, initials(r.name)), h("div", {}, h("h3", { style: "margin:0" }, r.name), h("div", { class: "small muted" }, `Unidad 1 · avance ${r.progress}% · ${r.minutes ? UI.fmtMin(r.minutes) : "sin tiempo"}`))), h("button", { class: "btn sm ghost", onclick: close }, "✕")));
+    const grades = h("div", { class: "kpis", style: "grid-template-columns:repeat(3,1fr);margin:16px 0 0" }, kpi(g(r.sim), "Simulación"), kpi(g(r.writing), "Writing"), kpi(g(r.speaking), "Speaking"));
+    drawer.append(grades);
+    if (r.me) {
+      if (sim && sim.transcript) drawer.append(sec("Conversación con Sam", h("div", { class: "msgs", style: "max-height:300px;border:1px solid var(--line);border-radius:10px" },
+        ...sim.transcript.map(m => h("div", { class: "m" + (m.role === "me" ? " me" : "") }, h("div", {}, h("div", { class: "bub" }, m.text)))))));
+      if (wr && wr.text) drawer.append(sec("Writing · #general", h("div", { class: "transcript" }, wr.text)));
+      if (sp && sp.text) drawer.append(sec(`Speaking · ${sp.seconds} s · ${sp.wpm} palabras/min`, h("div", { class: "transcript" }, sp.text)));
+      if (pr && pr.data) drawer.append(sec("Proyecto · encabezado del perfil", h("div", { class: "transcript" }, h("b", {}, pr.data.name), h("div", {}, pr.data.headline), h("div", { class: "small muted" }, pr.data.about || ""))));
+      if (!sim && !wr && !sp) drawer.append(h("p", { class: "muted", style: "margin-top:16px" }, "Todavía no hay entregas. Haz la unidad en este navegador y vuelve aquí."));
+    } else {
+      drawer.append(sec("Resumen", h("p", { class: "muted" }, "Estudiante de demostración. En la versión final aquí se ven la conversación completa con el bot, el texto del writing, el audio del speaking y la retroalimentación de la IA.")));
+    }
+    const fin = [r.sim, r.writing, r.speaking].filter(x => x != null);
+    if (fin.length) {
+      const sug = Math.round(avg(fin) * 10) / 10;
+      const inp = h("input", { type: "number", step: "0.1", min: "0", max: "5", value: approved[r.name] || sug, style: "width:90px;padding:8px;border-radius:8px;border:1.5px solid var(--line);font:inherit" });
+      drawer.append(sec("Nota de la unidad", h("p", { class: "small muted" }, `Nota sugerida por la IA: ${sug.toFixed(1)}. El docente puede ajustarla antes de aprobar.`),
+        h("div", { class: "row" }, inp, h("button", { class: "btn", onclick: () => { approved[r.name] = +(+inp.value).toFixed(1); Store.set("teacher.approved", approved); toast("Nota aprobada"); setTimeout(() => location.reload(), 600); } }, approved[r.name] ? "Actualizar nota" : "Aprobar nota"))));
+    }
+    drawer.classList.add("open"); shade.classList.add("open");
+  }
+  function csv() {
+    const lines = [["Estudiante", "Avance U1 %", "Minutos", "Simulación", "Writing", "Speaking", "Nota aprobada"]].concat(rows.map(r => [r.name, r.progress, r.minutes, g(r.sim), g(r.writing), g(r.speaking), approved[r.name] != null ? approved[r.name] : ""]));
+    const blob = new Blob(["﻿" + lines.map(l => l.map(x => `"${String(x).replace(/"/g, '""')}"`).join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = h("a", { href: URL.createObjectURL(blob), download: "TweetaX_E1_U1_Grupo01.csv" }); document.body.append(a); a.click(); a.remove();
+  }
+})();
+</script>
+</body>
+</html>

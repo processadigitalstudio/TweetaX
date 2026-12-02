@@ -1,0 +1,8 @@
+name = "tweetax-ai"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://processadigitalstudio.github.io"
+# La clave NO va aquí. Se guarda como secreto:
+#   npx wrangler secret put ANTHROPIC_API_KEY
