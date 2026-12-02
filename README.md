@@ -16,9 +16,9 @@ Plataforma de inglés de negocios de **Processa Digital Studio**. Este repositor
 
 ## Publicar en GitHub Pages
 
-1. Sube el contenido de esta carpeta a un repositorio (ej. `processadigitalstudio/tweetax-piloto`).
+1. Sube el contenido de esta carpeta a un repositorio (ej. `processadigitalstudio/TweetaX`).
 2. En GitHub: **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`**.
-3. Queda en `https://processadigitalstudio.github.io/tweetax-piloto/`.
+3. Queda en `https://processadigitalstudio.github.io/TweetaX/`.
 
 Las páginas llevan `noindex` para que no aparezcan en buscadores.
 
