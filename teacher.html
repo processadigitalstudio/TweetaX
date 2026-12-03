@@ -13,71 +13,95 @@
 <body>
 <div class="wrap" id="app"></div>
 <div class="shade" id="shade"></div>
-<aside class="drawer" id="drawer"></aside>
+<aside class="drawer" id="drawer" style="width:min(640px,100%)"></aside>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/store.js"></script>
+<script src="assets/js/eval.js"></script>
 <script src="assets/js/units/e1u1.js"></script>
+<script src="assets/js/report.js"></script>
 <script>
 (function () {
-  const { h, esc, toast, initials } = UI; const U = window.UNIT; const C = window.TWEETAX_CONFIG;
-  document.body.prepend(UI.topbar("teacher", "Panel docente · Electiva 1 · Grupo 01"));
-  const acts = U.blocks.flatMap(b => b.activities);
-  const get = id => Store.act(U.id, id);
-  const sim = get("sim1"), wr = get("w1"), sp = get("sp1"), pr = get("pr1");
-  const myDone = acts.filter(a => get(a.id)).length;
+  const { h, esc, toast, initials, fmtMin } = UI; const U = window.UNIT; const C = window.TWEETAX_CONFIG;
+  document.body.prepend(UI.topbar("teacher", "Panel docente · E01 · Grupo 01 · U01"));
+  const get = k => Store.act(U.id, k);
+  const core = Report.allActs(U).filter(x => x.a.tier === "core");
   const last = Store.get("lastActivity");
+  const pr = get("B06-A01");
   const me = {
-    me: true, name: (pr && pr.data && pr.data.name) || C.studentName, progress: Math.round(100 * myDone / acts.length),
-    minutes: Math.round(Store.get(`units.${U.id}.seconds`, 0) / 60), sim: sim && sim.grade, mission: sim && sim.mission && Object.values(sim.mission).every(Boolean),
-    writing: wr && wr.grade, speaking: sp && sp.grade, days: last ? Math.floor((Date.now() - last) / 864e5) : null
+    me: true, name: C.studentName, progress: Math.round(100 * core.filter(x => get(x.key)).length / core.length),
+    minutes: Math.round(Store.get(`units.${U.id}.seconds`, 0) / 60), days: last ? Math.floor((Date.now() - last) / 864e5) : null,
+    ug: Report.unitGrade(U, get), comp: Report.competency(U, get), sim: get("B05-A01")
   };
-  const R = (a, b) => Math.round((a + Math.random() * (b - a)) * 10) / 10;
+  /* Estudiantes de demostración (datos ficticios) */
+  function demoStudent(name, progress, minutes, vals, days, supported, compSpec) {
+    const groups = U.weights.map((w, i) => Object.assign({}, w, { value: vals[i] }));
+    const complete = groups.every(g => g.value != null);
+    const grade = Math.round(groups.reduce((s, g) => s + (g.value || 0) * g.pct, 0) / 100 * 5 * 10) / 10;
+    const comp = {};
+    Object.keys(U.outcomes).forEach((lo, i) => {
+      const v = compSpec[i];
+      comp[lo] = v == null ? { evidence: {}, sufficient: false, value: null, self: ["yes", "almost", "yes", "yes", "almost"][i], note: null }
+        : { evidence: { recognition: { value: Math.min(1, v + .05) }, interaction: { value: v, supported } }, sufficient: true, value: v, self: ["yes", "yes", "almost", "yes", "almost"][i],
+            note: i === 1 && v < .7 ? "The student says “Yes, I can”, but the evidence shows difficulties. Reinforce third person, possessives and introducing others." : null };
+    });
+    return { name, progress, minutes, days, ug: { groups, grade, complete }, comp, sim: vals[4] != null ? { grade: vals[4] * 5, supported } : null };
+  }
   const demo = [
-    ["Andrés Martínez", 100, 142, 4.6, true, 4.3, 4.1, 0], ["Camila Herrera", 100, 151, 4.2, true, 4.5, 3.9, 1], ["Juan David Rojas", 86, 118, 3.8, true, 3.6, null, 2],
-    ["Laura Castillo", 100, 133, 4.8, true, 4.7, 4.6, 0], ["Sebastián Torres", 57, 74, 3.1, false, null, null, 4], ["María José Pérez", 100, 160, 4.0, true, 4.1, 4.2, 1],
-    ["Daniela Gómez", 29, 38, null, false, null, null, 9], ["Santiago Ruiz", 71, 96, 3.5, false, 3.2, null, 3], ["Valeria Ortega", 100, 128, 4.4, true, 4.0, 4.4, 0],
-    ["Mateo Jiménez", 14, 20, null, false, null, null, 12], ["Isabella Mendoza", 93, 125, 4.1, true, 3.9, 3.7, 1], ["Nicolás Díaz", 100, 139, 3.9, true, 3.8, 3.5, 2],
-    ["Sara Vargas", 64, 81, 3.6, true, null, null, 5], ["Tomás Cárdenas", 0, 0, null, false, null, null, 15]
-  ].map(([name, progress, minutes, sim, mission, writing, speaking, days]) => ({ name, progress, minutes, sim, mission, writing, speaking, days }));
+    demoStudent("Andrés Martínez", 100, 142, [1, .83, 1, 1, .9, .87], 0, false, [.92, .65, .78, .85, .72]),
+    demoStudent("Camila Herrera", 100, 151, [.8, 1, 1, 1, .84, .8], 1, true, [.88, .8, .74, .9, .8]),
+    demoStudent("Juan David Rojas", 86, 118, [.6, .67, 1, .75, .7, null], 2, true, [.7, null, .66, .63, null]),
+    demoStudent("Laura Castillo", 100, 133, [1, 1, 1, 1, .96, .93], 0, false, [.96, .9, .92, 1, .9]),
+    demoStudent("Sebastián Torres", 57, 74, [.8, .5, .8, .5, .62, null], 4, true, [.66, null, .6, .65, null]),
+    demoStudent("María José Pérez", 100, 160, [.8, .83, 1, 1, .8, .73], 1, false, [.8, .74, .7, .82, .76]),
+    demoStudent("Daniela Gómez", 29, 38, [.6, null, .5, null, null, null], 9, false, [null, null, null, null, null]),
+    demoStudent("Santiago Ruiz", 71, 96, [1, .83, .9, 1, .7, null], 3, true, [.72, null, .7, .9, null]),
+    demoStudent("Valeria Ortega", 100, 128, [1, .83, 1, 1, .88, .87], 0, false, [.9, .85, .82, .9, .84]),
+    demoStudent("Mateo Jiménez", 14, 20, [null, null, .2, null, null, null], 12, false, [null, null, null, null, null]),
+    demoStudent("Isabella Mendoza", 93, 125, [.8, .67, 1, 1, .82, .8], 1, true, [.82, .6, .76, .75, .7])
+  ];
   const rows = [me, ...demo];
   const approved = Store.get("teacher.approved", {});
   const g = v => v == null ? "–" : v.toFixed(1);
+  const pctTxt = v => v == null ? "–" : Math.round(v * 100) + "%";
   const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
-  const pending = rows.filter(r => (r.sim != null || r.writing != null || r.speaking != null) && !approved[r.name]).length;
   const alerts = rows.filter(r => r.days != null && r.days >= 7);
   const kpi = (v, l) => h("div", { class: "card kpi" }, h("div", { class: "v" }, v), h("div", { class: "l" }, l));
+  const insuff = rows.reduce((n, r) => n + Object.values(r.comp).filter(c => !c.sufficient).length, 0);
   const tbody = h("tbody");
   rows.forEach(r => {
-    const status = r.days == null ? h("span", { class: "pill" }, "Sin iniciar")
-      : r.days >= 7 ? h("span", { class: "pill bad" }, `⚠ Inactivo ${r.days} días`)
-      : r.progress === 100 ? h("span", { class: "pill ok" }, "Unidad completa") : h("span", { class: "pill gold" }, "En curso");
+    const grp = k => (r.ug.groups.find(x => x.group === k) || {}).value;
+    const status = r.days == null ? h("span", { class: "pill" }, "Sin iniciar") : r.days >= 7 ? h("span", { class: "pill bad" }, `⚠ Inactivo ${r.days} d`) : r.progress === 100 ? h("span", { class: "pill ok" }, "Completa") : h("span", { class: "pill gold" }, "En curso");
+    const los = h("div", { class: "row", style: "gap:3px" }, ...Object.entries(r.comp).map(([lo, c]) => h("span", { title: `${lo}: ${c.sufficient ? Math.round(c.value * 100) + "%" : "Insufficient Evidence"}`, class: "lo-dot", style: `background:${!c.sufficient ? "#E6E3D6" : c.value >= .8 ? "var(--ok)" : c.value >= .6 ? "var(--gold)" : "var(--bad)"}` }, lo.slice(2))));
     tbody.append(h("tr", { class: r.me ? "me" : "", onclick: () => open(r) },
-      h("td", {}, h("div", { class: "row" }, h("div", { class: "avatar sm", style: `background:${r.me ? "var(--gold)" : "var(--olive-500)"}` }, initials(r.name)), h("div", {}, h("b", {}, r.name), r.me ? h("div", { class: "small muted" }, "Este dispositivo · datos reales") : null))),
-      h("td", { style: "min-width:120px" }, h("div", { class: "bar" }, h("i", { style: `width:${r.progress}%` })), h("span", { class: "small muted" }, r.progress + "%")),
-      h("td", {}, r.minutes ? UI.fmtMin(r.minutes) : "–"),
-      h("td", {}, g(r.sim), r.sim != null ? h("span", { class: "small " + (r.mission ? "" : "muted") }, r.mission ? " 🎯" : " ✗") : null),
-      h("td", {}, g(r.writing)), h("td", {}, g(r.speaking)),
-      h("td", {}, status),
-      h("td", {}, approved[r.name] ? h("span", { class: "pill ok" }, "Aprobada") : (r.sim != null ? h("span", { class: "pill gold" }, "Por aprobar") : "–"))));
+      h("td", {}, h("div", { class: "row" }, h("div", { class: "avatar sm", style: `background:${r.me ? "var(--gold)" : "var(--olive-500)"}` }, initials(r.name)), h("div", {}, h("b", {}, r.name), r.me ? h("div", { class: "small muted" }, "Este navegador · datos reales") : null))),
+      h("td", { style: "min-width:100px" }, h("div", { class: "bar" }, h("i", { style: `width:${r.progress}%` })), h("span", { class: "small muted" }, r.progress + "%")),
+      h("td", {}, pctTxt(grp("reading"))), h("td", {}, pctTxt(grp("listening"))),
+      h("td", {}, r.sim ? g(r.sim.grade) : "–", r.sim && r.sim.supported ? h("span", { class: "small muted", title: "Con apoyo (pistas)" }, " ⓘ") : null),
+      h("td", {}, pctTxt(grp("quiz"))),
+      h("td", {}, r.ug.complete ? h("b", {}, g(r.ug.grade)) : h("span", { class: "small muted" }, "Parcial " + g(r.ug.grade))),
+      h("td", {}, los), h("td", {}, status),
+      h("td", {}, approved[r.name] != null ? h("span", { class: "pill ok" }, "Aprobada " + approved[r.name].toFixed(1)) : (r.ug.complete ? h("span", { class: "pill gold" }, "Por validar") : "–"))));
   });
   const app = document.getElementById("app");
   app.append(
     h("div", { class: "uhead" }, h("div", {}, h("div", { class: "eyebrow", style: "color:var(--olive-500);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase" }, "Panel docente · Business English Foundations"),
-      h("h1", { style: "margin:4px 0" }, "Grupo 01 · Unidad 1"), h("div", { class: "muted" }, "Seguimiento del trabajo autónomo, notas sugeridas por la IA y alertas.")),
-      h("div", { class: "row" }, h("button", { class: "btn ghost", onclick: csv }, "⬇ Exportar notas (CSV)"))),
+      h("h1", { style: "margin:4px 0" }, "Grupo 01 · Unidad 1"), h("div", { class: "muted" }, "Nota ponderada de la unidad, evidencias por resultado de aprendizaje y alertas.")),
+      h("div", { class: "row" }, h("button", { class: "btn ghost", onclick: csv }, "⬇ Exportar (CSV)"))),
     h("div", { class: "kpis" },
       kpi(`${rows.filter(r => r.days != null && r.days < 7).length} / ${rows.length}`, "Estudiantes activos esta semana"),
-      kpi(Math.round(avg(rows.map(r => r.progress))) + "%", "Avance promedio en la unidad 1"),
-      kpi(Math.round(100 * rows.filter(r => r.mission).length / rows.length) + "%", "Misiones logradas en la simulación"),
-      kpi("1.248 / 2.000", "Licencias activadas este año")),
-    alerts.length ? h("div", { class: "card pad", style: "margin-bottom:20px;border-color:#F0CFC9" },
-      h("h3", {}, `⚠ ${alerts.length} alertas de inactividad`),
+      kpi(Math.round(avg(rows.map(r => r.progress))) + "%", "Avance promedio · contenido esencial"),
+      kpi(rows.filter(r => r.ug.complete).length + "", "Notas de unidad listas para validar"),
+      kpi(insuff + "", "Resultados con Insufficient Evidence")),
+    h("div", { class: "card pad", style: "margin-bottom:20px" }, h("h3", {}, "Ponderación interna de la unidad (provisional)"),
+      h("div", { class: "wrapflex" }, ...U.weights.map(w => h("span", { class: "pill " + (w.basis === "completion" ? "" : "gold") }, `${w.label} ${w.pct}% · ${w.basis === "completion" ? "cumplimiento" : "desempeño"}`))),
+      h("p", { class: "small muted", style: "margin-top:8px" }, "Speaking y Writing de la U1 son formativos: aportan evidencia al reporte por competencias, no nota. No se confunde con la evaluación continua de la electiva. El proyecto integrador y el GEP se evalúan fuera de esta nota.")),
+    alerts.length ? h("div", { class: "card pad", style: "margin-bottom:20px;border-color:#F0CFC9" }, h("h3", {}, `⚠ ${alerts.length} alertas de inactividad`),
       ...alerts.map(r => h("div", { class: "row", style: "justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line-2)" }, h("span", {}, h("b", {}, r.name), ` · ${r.days} días sin actividad · avance ${r.progress}%`),
-        h("button", { class: "btn sm ghost", onclick: (e) => { e.currentTarget.textContent = "✓ Recordatorio enviado"; e.currentTarget.disabled = true; toast(`Correo de recordatorio enviado a ${r.name} (simulado)`); } }, "Enviar recordatorio")))) : null,
+        h("button", { class: "btn sm ghost", onclick: (e) => { e.currentTarget.textContent = "✓ Recordatorio enviado"; e.currentTarget.disabled = true; toast(`Recordatorio a ${r.name} (simulado)`); } }, "Enviar recordatorio")))) : null,
     h("div", { class: "card", style: "overflow-x:auto" }, h("table", { class: "tt" },
-      h("thead", {}, h("tr", {}, ...["Estudiante", "Avance U1", "Tiempo", "Simulación", "Writing", "Speaking", "Estado", "Nota"].map(t => h("th", {}, t)))), tbody)),
-    h("p", { class: "small muted", style: "margin-top:10px" }, `${pending} estudiantes con notas por aprobar. La fila resaltada muestra los datos reales de quien hizo la unidad en este navegador; las demás filas son datos ficticios de demostración.`),
+      h("thead", {}, h("tr", {}, ...["Estudiante", "Avance", "Reading", "Listening", "Simulación", "Micro Quiz", "Nota U1", "LO 1–5", "Estado", "Validación"].map(t => h("th", {}, t)))), tbody)),
+    h("p", { class: "small muted", style: "margin-top:10px" }, "LO 1–5: verde ≥ 80 %, dorado 60–79 %, rojo < 60 %, gris = Insufficient Evidence. ⓘ = simulación con apoyo (pistas). La fila resaltada son datos reales de este navegador; las demás son ficticias. Haz clic en una fila para ver el reporte por competencias."),
     h("button", { class: "btn sm ghost", style: "margin-top:6px", onclick: () => { if (confirm("¿Borrar el progreso de este navegador para empezar la demo de cero?")) { Store.reset(); location.reload(); } } }, "Reiniciar demo en este navegador"));
   app.after(UI.footer());
 
@@ -86,33 +110,34 @@
   shade.onclick = close;
   function open(r) {
     drawer.innerHTML = "";
-    const sec = (t, ...k) => h("div", { style: "margin-top:18px" }, h("h4", {}, t), ...k);
-    drawer.append(h("div", { class: "row", style: "justify-content:space-between" }, h("div", { class: "row" }, h("div", { class: "avatar lg", style: "background:var(--olive-500)" }, initials(r.name)), h("div", {}, h("h3", { style: "margin:0" }, r.name), h("div", { class: "small muted" }, `Unidad 1 · avance ${r.progress}% · ${r.minutes ? UI.fmtMin(r.minutes) : "sin tiempo"}`))), h("button", { class: "btn sm ghost", onclick: close }, "✕")));
-    const grades = h("div", { class: "kpis", style: "grid-template-columns:repeat(3,1fr);margin:16px 0 0" }, kpi(g(r.sim), "Simulación"), kpi(g(r.writing), "Writing"), kpi(g(r.speaking), "Speaking"));
-    drawer.append(grades);
+    const sec = (t, ...k) => h("div", { style: "margin-top:20px" }, h("h4", {}, t), ...k);
+    drawer.append(h("div", { class: "row", style: "justify-content:space-between" }, h("div", { class: "row" }, h("div", { class: "avatar lg", style: "background:var(--olive-500)" }, initials(r.name)), h("div", {}, h("h3", { style: "margin:0" }, r.name), h("div", { class: "small muted" }, `E01 · U01 · avance ${r.progress}% · ${r.minutes ? fmtMin(r.minutes) : "sin tiempo"}`))), h("button", { class: "btn sm ghost", onclick: close }, "✕")));
+    drawer.append(sec("Student Competency Report", Report.table(U, r.comp, false)));
+    const nIns = Object.values(r.comp).filter(c => !c.sufficient).length;
+    if (nIns) drawer.append(h("p", { class: "small muted" }, `${nIns} resultado(s) sin evidencia suficiente: no se muestra un porcentaje de dominio.`));
+    drawer.append(sec("Nota de la unidad", ...r.ug.groups.map(x => h("div", { class: "wg" }, h("span", {}, `${x.label} · ${x.pct}%`), h("div", { class: "bar" }, h("i", { style: `width:${(x.value || 0) * 100}%` })), h("b", {}, x.value == null ? "–" : Math.round(x.value * 100) + "%"))),
+      h("div", { class: "row", style: "justify-content:space-between;margin-top:8px" }, h("b", {}, r.ug.complete ? "Nota sugerida" : "Nota parcial (faltan componentes)"), h("span", { class: "grade", style: "font-size:30px" }, g(r.ug.grade), h("small", {}, " / 5.0")))));
     if (r.me) {
-      if (sim && sim.transcript) drawer.append(sec("Conversación con Sam", h("div", { class: "msgs", style: "max-height:300px;border:1px solid var(--line);border-radius:10px" },
+      const sim = get("B05-A01"), wr = get("B06-A01"), sp = get("B06-A02"), intro = get("B04-A04");
+      if (sim && sim.transcript) drawer.append(sec(`Simulación con Sam · ${sim.supported ? "con apoyo (" + sim.hints + " pistas)" : "independiente"} · ${sim.tries || 1} intento(s)`, h("div", { class: "msgs", style: "max-height:260px;border:1px solid var(--line);border-radius:10px" },
         ...sim.transcript.map(m => h("div", { class: "m" + (m.role === "me" ? " me" : "") }, h("div", {}, h("div", { class: "bub" }, m.text)))))));
-      if (wr && wr.text) drawer.append(sec("Writing · #general", h("div", { class: "transcript" }, wr.text)));
-      if (sp && sp.text) drawer.append(sec(`Speaking · ${sp.seconds} s · ${sp.wpm} palabras/min`, h("div", { class: "transcript" }, sp.text)));
-      if (pr && pr.data) drawer.append(sec("Proyecto · encabezado del perfil", h("div", { class: "transcript" }, h("b", {}, pr.data.name), h("div", {}, pr.data.headline), h("div", { class: "small muted" }, pr.data.about || ""))));
-      if (!sim && !wr && !sp) drawer.append(h("p", { class: "muted", style: "margin-top:16px" }, "Todavía no hay entregas. Haz la unidad en este navegador y vuelve aquí."));
-    } else {
-      drawer.append(sec("Resumen", h("p", { class: "muted" }, "Estudiante de demostración. En la versión final aquí se ven la conversación completa con el bot, el texto del writing, el audio del speaking y la retroalimentación de la IA.")));
-    }
-    const fin = [r.sim, r.writing, r.speaking].filter(x => x != null);
-    if (fin.length) {
-      const sug = Math.round(avg(fin) * 10) / 10;
-      const inp = h("input", { type: "number", step: "0.1", min: "0", max: "5", value: approved[r.name] || sug, style: "width:90px;padding:8px;border-radius:8px;border:1.5px solid var(--line);font:inherit" });
-      drawer.append(sec("Nota de la unidad", h("p", { class: "small muted" }, `Nota sugerida por la IA: ${sug.toFixed(1)}. El docente puede ajustarla antes de aprobar.`),
-        h("div", { class: "row" }, inp, h("button", { class: "btn", onclick: () => { approved[r.name] = +(+inp.value).toFixed(1); Store.set("teacher.approved", approved); toast("Nota aprobada"); setTimeout(() => location.reload(), 600); } }, approved[r.name] ? "Actualizar nota" : "Aprobar nota"))));
+      if (intro && intro.oralText) drawer.append(sec("Presentar a un compañero · oral (formativo)", h("div", { class: "transcript" }, intro.oralText)));
+      if (wr && wr.text) drawer.append(sec(`Writing #general · formativo · ${g(wr.grade)}`, h("div", { class: "transcript" }, wr.text)));
+      if (sp && sp.text) drawer.append(sec(`Speaking · formativo · ${sp.seconds} s · ${g(sp.grade)}`, h("div", { class: "transcript" }, sp.text)));
+    } else drawer.append(sec("Evidencias", h("p", { class: "muted" }, "Estudiante de demostración. En la versión final aquí se ven la conversación con el bot, los textos y los audios.")));
+    if (r.ug.complete) {
+      const inp = h("input", { type: "number", step: "0.1", min: "0", max: "5", value: approved[r.name] != null ? approved[r.name] : r.ug.grade, style: "width:90px;padding:8px;border-radius:8px;border:1.5px solid var(--line);font:inherit" });
+      drawer.append(sec("Validación docente", h("p", { class: "small muted" }, "La IA sugiere; el docente valida. Puedes ajustar la nota antes de aprobarla."),
+        h("div", { class: "row" }, inp, h("button", { class: "btn", onclick: () => { approved[r.name] = +(+inp.value).toFixed(1); Store.set("teacher.approved", approved); toast("Nota validada"); setTimeout(() => location.reload(), 500); } }, approved[r.name] != null ? "Actualizar" : "Validar nota"))));
     }
     drawer.classList.add("open"); shade.classList.add("open");
   }
   function csv() {
-    const lines = [["Estudiante", "Avance U1 %", "Minutos", "Simulación", "Writing", "Speaking", "Nota aprobada"]].concat(rows.map(r => [r.name, r.progress, r.minutes, g(r.sim), g(r.writing), g(r.speaking), approved[r.name] != null ? approved[r.name] : ""]));
+    const head = ["Estudiante", "Avance %", "Minutos", ...U.weights.map(w => `${w.label} (${w.pct}%)`), "Nota sugerida", "Nota validada", ...Object.keys(U.outcomes)];
+    const lines = [head].concat(rows.map(r => [r.name, r.progress, r.minutes, ...r.ug.groups.map(x => x.value == null ? "" : Math.round(x.value * 100) + "%"), r.ug.complete ? r.ug.grade : "", approved[r.name] != null ? approved[r.name] : "",
+      ...Object.values(r.comp).map(c => c.sufficient ? Math.round(c.value * 100) + "%" : "Insufficient Evidence")]));
     const blob = new Blob(["﻿" + lines.map(l => l.map(x => `"${String(x).replace(/"/g, '""')}"`).join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
-    const a = h("a", { href: URL.createObjectURL(blob), download: "TweetaX_E1_U1_Grupo01.csv" }); document.body.append(a); a.click(); a.remove();
+    const a = h("a", { href: URL.createObjectURL(blob), download: "TweetaX_E01_U01_Grupo01.csv" }); document.body.append(a); a.click(); a.remove();
   }
 })();
 </script>

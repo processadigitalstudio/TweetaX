@@ -23,15 +23,15 @@
       }
       return demoBot.reply(userMsg);
     },
-    async evaluateChat(botId, history, mission) {
+    async evaluateChat(botId, history, mission, opts = {}) {
       if (enabled) {
-        try { const r = await call("evaluate", { kind: "chat", bot: botId, history, checklist: mission }); if (r && r.scores) return Object.assign(r, { engine: "ai" }); } catch (e) { console.warn("AI eval fallback", e); }
+        try { const r = await call("evaluate", { kind: "chat", rubric: "sim", bot: botId, history, checklist: mission }); if (r && r.scores) return Object.assign(r, { engine: "ai", rubric: "sim", grade: Evaluator.weighted(r.scores, "sim") }); } catch (e) { console.warn("AI eval fallback", e); }
       }
-      return Evaluator.evalChat(history.filter(h => h.role === "me").map(h => h.text), mission);
+      return Evaluator.evalChat(history.filter(h => h.role === "me").map(h => h.text), mission, opts);
     },
     async evaluateText(kind, text, checklist, opts) {
       if (enabled) {
-        try { const r = await call("evaluate", { kind, text, checklist, prompt: opts.prompt, seconds: opts.seconds }); if (r && r.scores) return Object.assign(r, { engine: "ai", words: (text.match(/\S+/g) || []).length }); } catch (e) { console.warn("AI eval fallback", e); }
+        try { const r = await call("evaluate", { kind, rubric: opts.rubric, text, checklist, prompt: opts.prompt, seconds: opts.seconds }); if (r && r.scores) { if (opts.rubric === "speaking") r.scores.pronunciation = null; return Object.assign(r, { engine: "ai", rubric: opts.rubric, grade: Evaluator.weighted(r.scores, opts.rubric), words: (text.match(/\S+/g) || []).length }); } } catch (e) { console.warn("AI eval fallback", e); }
       }
       return Evaluator.evalText(text, checklist, opts);
     }

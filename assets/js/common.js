@@ -1,5 +1,10 @@
 /* TweetaX · utilidades compartidas: DOM, voz (TTS), barra superior y pie. */
 (function () {
+  /* append() ignora null/false (componentes opcionales) */
+  const _ap = Element.prototype.append;
+  Element.prototype.append = function (...k) { return _ap.apply(this, k.filter(x => x != null && x !== false)); };
+  const _pp = Element.prototype.prepend;
+  Element.prototype.prepend = function (...k) { return _pp.apply(this, k.filter(x => x != null && x !== false)); };
   const h = (tag, attrs = {}, ...kids) => {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs || {})) {
@@ -56,6 +61,7 @@
   function topbar(active, crumb) {
     const nav = h("nav", {},
       h("a", { href: "index.html", class: active === "home" ? "on" : "" }, "My course"),
+      h("a", { href: "project-lab.html", class: active === "lab" ? "on" : "" }, "Project Lab"),
       h("a", { href: "teacher.html", class: active === "teacher" ? "on" : "" }, "Panel docente"),
       h("a", { href: "about.html", class: active === "about" ? "on" : "" }, "Para instituciones"),
       h("span", { class: "pilot", title: "Versión piloto" }, "Piloto")

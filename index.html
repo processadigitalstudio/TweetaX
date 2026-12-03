@@ -15,54 +15,51 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/store.js"></script>
+<script src="assets/js/eval.js"></script>
 <script src="assets/js/ai.js"></script>
 <script src="assets/js/units/e1u1.js"></script>
+<script src="assets/js/report.js"></script>
 <script>
 (function () {
   const { h, fmtMin } = UI; const U = window.UNIT; const C = window.TWEETAX_CONFIG;
-  document.body.prepend(UI.topbar("home", "Business English Foundations · Electiva 1 · A1–A2"));
-  const acts = U.blocks.flatMap(b => b.activities);
-  const done = acts.filter(a => Store.act(U.id, a.id)).length;
-  const pct = Math.round(100 * done / acts.length);
-  const unitMin = U.totalMinutes * done / acts.length;
-  const UNITS = [
-    ["Introductions at work", "Coworkers"], ["My company", "Coworkers"], ["Daily routines", "Coworkers · Speaking 1"], ["The office", "Coworkers"],
-    ["Writing 1 · Email introduction", "Long writing"], ["Schedules and meetings", "Coworkers · Speaking 2"], ["Ordering supplies", "Coworkers"], ["Past projects", "Coworkers"],
-    ["Skills and CV", "Coworkers · Speaking 3"], ["Plans and goals", "Coworkers"], ["Writing 2 · Cover letter", "Long writing"], ["Team presentation", "Coworkers · Speaking 4"]
-  ];
+  document.body.prepend(UI.topbar("home", "Business English Foundations · Elective 1"));
+  const get = k => Store.act(U.id, k);
+  const core = Report.allActs(U).filter(x => x.a.tier === "core");
+  const done = core.filter(x => get(x.key)).length;
+  const pct = Math.round(100 * done / core.length);
+  const unitMin = U.totalMinutes * done / core.length;
+  const next = U.blocks.find(b => !b.activities.filter(a => a.tier === "core").every(a => get(Report.key(b, a))));
+  const UNITS = ["Introductions at Work", "My Company", "Daily Routines", "The Office", "Professional Emails", "Schedules and Meetings", "Ordering Supplies", "Past Projects", "Skills and CV", "Plans and Goals", "Cover Letter", "Team Presentation"];
+  const CHK = { 3: "Speaking checkpoint 1", 5: "Writing assessment 1", 6: "Speaking checkpoint 2", 9: "Speaking checkpoint 3", 11: "Writing assessment 2", 12: "Speaking checkpoint 4" };
   const grid = h("div", { class: "units" });
-  UNITS.forEach(([t, k], i) => {
-    if (i === 0) grid.append(h("a", { class: "unit open", href: "unit.html" }, h("span", { class: "tag" }, "Unit 1 · Open"), h("b", {}, t), h("span", {}, k), h("div", { class: "st" }, h("div", { class: "bar" }, h("i", { style: `width:${pct}%` })), h("div", { style: "margin-top:4px" }, pct + "% complete"))));
-    else grid.append(h("div", { class: "unit lock" }, h("span", { class: "tag" }, "Unit " + (i + 1)), h("b", {}, t), h("span", {}, k), h("span", { class: "st" }, "🔒 Coming soon")));
+  UNITS.forEach((t, i) => {
+    const n = i + 1;
+    if (n === 1) grid.append(h("a", { class: "unit open", href: "unit.html" + (next ? "#" + next.id : "") }, h("span", { class: "tag" }, "Unit 1 · Open"), h("b", {}, t), h("span", {}, "A1 / A1+ · Coworkers"), h("div", { class: "st" }, h("div", { class: "bar" }, h("i", { style: `width:${pct}%` })), h("div", { style: "margin-top:4px" }, pct + "% complete"))));
+    else grid.append(h("div", { class: "unit lock" }, h("span", { class: "tag" }, "Unit " + n), h("b", {}, t), CHK[n] ? h("span", {}, CHK[n]) : h("span", {}, "Coworkers"), h("span", { class: "st" }, "🔒 Coming soon")));
   });
-  [["GEP 1", "Reading & listening", "3 h"], ["GEP 2", "Grammar & vocabulary", "3 h"], ["GEP 3 + mock", "Timed mock exam", "3 h + 2 h"]].forEach(([n, t, k]) =>
-    grid.append(h("div", { class: "unit gep lock" }, h("span", { class: "tag" }, n), h("b", {}, t), h("span", {}, k), h("span", { class: "st" }, "🔒 Coming soon"))));
-
-  const sim = Store.act(U.id, "sim1"), wr = Store.act(U.id, "w1"), sp = Store.act(U.id, "sp1"), pr = Store.act(U.id, "pr1");
-  const next = U.blocks.find(b => !b.activities.every(a => Store.act(U.id, a.id)));
-  const task = (dot, b, t) => h("div", { class: "mi" }, h("div", { class: "ck", style: `background:${dot};border-color:${dot};color:#fff` }, ""), h("div", {}, h("b", {}, b), " " + t));
-  const skill = (l, v) => h("div", { class: "crit", style: "grid-template-columns:100px 1fr 40px" }, h("span", {}, l), h("div", { class: "bar" }, h("i", { style: `width:${v ? v * 20 : 0}%` })), h("b", {}, v ? v.toFixed(1) : "–"));
-  const name = (pr && pr.data && pr.data.name) || C.studentName;
+  const g = Report.unitGrade(U, get);
+  const comp = Report.competency(U, get);
+  const steps = U.blocks.map(b => { const ok = b.activities.filter(a => a.tier === "core").every(a => get(Report.key(b, a))); return h("div", { class: "mi" + (ok ? " done" : "") }, h("div", { class: "ck" }, ok ? "✓" : b.n), h("span", { style: "text-decoration:none" }, `${b.kind} · ${b.minutes} min`)); });
   document.getElementById("app").append(
     h("div", { class: "hero" },
-      h("div", {}, h("div", { class: "pill gold", style: "margin-bottom:10px" }, "Electiva 1 · Business English Foundations · A1–A2"),
-        h("h1", {}, `Welcome, ${name.split(" ")[0]}!`),
-        h("p", { style: "opacity:.85;max-width:520px" }, "This week you start a new job at Solara Logistics. Meet your coworkers, introduce yourself and start your professional profile."),
-        h("a", { class: "btn gold", href: "unit.html" + (next ? "#b" + next.n : "") }, done ? "Continue Unit 1 →" : "Start Unit 1 →")),
-      h("div", {}, h("div", { style: "font-size:14px;opacity:.85" }, `Electiva progress · ${fmtMin(unitMin)} of 38 h · 1 of 15 units open`),
-        h("div", { class: "bar", style: "margin:10px 0 18px;height:12px" }, h("i", { style: `width:${Math.max(1, 100 * unitMin / (38 * 60))}%` })),
-        h("div", { style: "font-size:13px;opacity:.75" }, "Project"), h("div", { style: "font-size:20px;font-weight:700;font-family:var(--font-h)" }, "📁 My professional profile"),
-        h("div", { style: "font-size:13px;opacity:.75;margin-top:4px" }, "CV and professional profile in English, built step by step in the 12 units."))),
-    h("div", { style: "display:grid;grid-template-columns:1.6fr 1fr;gap:20px;margin-top:22px" , class: "home-grid" },
-      h("div", { class: "card pad" }, h("h3", {}, "Your units"), grid),
+      h("div", {}, h("div", { class: "pill gold", style: "margin-bottom:10px" }, "Elective 1 · Business English Foundations"),
+        h("h1", {}, `Welcome, ${C.studentName.split(" ")[0]}!`),
+        h("p", { style: "opacity:.85;max-width:520px" }, "It's your first day at Solara Logistics. Meet the team, introduce yourself and exchange basic professional information."),
+        h("a", { class: "btn gold", href: "unit.html" + (next ? "#" + next.id : "") }, done ? "Continue Unit 1 →" : "Start Unit 1 →")),
+      h("div", {}, h("div", { style: "font-size:14px;opacity:.85" }, `Unit 1 · ${fmtMin(unitMin)} of ${fmtMin(U.totalMinutes)} estimated`),
+        h("div", { class: "bar", style: "margin:10px 0 18px;height:12px" }, h("i", { style: `width:${Math.max(1, pct)}%` })),
+        h("div", { style: "font-size:13px;opacity:.75" }, "Unit grade"), h("div", { style: "font-size:24px;font-weight:700;font-family:var(--font-h)" }, g.complete ? `${g.grade.toFixed(1)} / 5.0` : "In progress"),
+        h("div", { style: "font-size:12px;opacity:.7" }, "Suggested · your teacher validates it"))),
+    h("div", { class: "home-grid", style: "display:grid;grid-template-columns:1.6fr 1fr;gap:20px;margin-top:22px" },
       h("div", { style: "display:flex;flex-direction:column;gap:20px" },
-        h("div", { class: "card pad" }, h("h3", {}, "This week"),
-          task(sim ? "var(--ok)" : "var(--olive)", "Mission U1:", "coffee chat with Sam (Operations)" + (sim ? " ✓" : "")),
-          task(wr ? "var(--ok)" : "var(--olive-500)", "Writing:", "introduce yourself in #general" + (wr ? " ✓" : "")),
-          task(sp ? "var(--ok)" : "var(--gold)", "Speaking:", "1-minute introduction" + (sp ? " ✓" : "")),
-          task(pr ? "var(--ok)" : "var(--gold)", "Project:", "your profile headline" + (pr ? " ✓" : ""))),
-        h("div", { class: "card pad" }, h("h3", {}, "Your skills"),
-          skill("Interaction", sim && sim.grade), skill("Writing", wr && wr.grade), skill("Speaking", sp && sp.grade),
+        h("div", { class: "card pad" }, h("h3", {}, "Your units"), grid),
+        h("div", { class: "grid2" },
+          h("a", { class: "card pad", href: "project-lab.html", style: "text-decoration:none;color:inherit" }, h("div", { class: "pill gold" }, "Resource center"), h("h3", { style: "margin-top:8px" }, "🧭 Project Lab"), h("p", { class: "muted small" }, "Guides, models, templates and language for your integrated project. You develop it with your teacher.")),
+          h("div", { class: "card pad" }, h("div", { class: "pill" }, "Independent module"), h("h3", { style: "margin-top:8px" }, "🎯 GEP Preparation"), h("p", { class: "muted small" }, "Exam practice included in your autonomous hours. It does not count in the Business English grade."), h("span", { class: "small muted" }, "🔒 Coming soon")))),
+      h("div", { style: "display:flex;flex-direction:column;gap:20px" },
+        h("div", { class: "card pad" }, h("h3", {}, "Unit 1 · your path"), ...steps),
+        h("div", { class: "card pad" }, h("h3", {}, "Your learning outcomes"),
+          ...Object.entries(comp).map(([lo, c]) => h("div", { class: "crit", style: "grid-template-columns:150px 1fr 60px" }, h("span", { class: "small" }, `${lo} · ${U.outcomes[lo].short}`), c.sufficient ? h("div", { class: "bar" }, h("i", { style: `width:${c.value * 100}%` })) : h("span", { class: "small muted" }, "Not enough evidence yet"), h("b", { class: "small" }, c.sufficient ? Math.round(c.value * 100) + "%" : "—"))),
           h("p", { class: "small muted", style: "margin-top:8px" }, AI.label())))));
   if (innerWidth < 980) document.querySelector(".home-grid").style.gridTemplateColumns = "1fr";
   document.getElementById("app").after(UI.footer());

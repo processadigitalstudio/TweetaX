@@ -7,7 +7,18 @@ Plataforma de inglés de negocios de **Processa Digital Studio**. Este repositor
 | `index.html` | Inicio del estudiante: ruta de la electiva, tareas de la semana, habilidades |
 | `unit.html` | Unidad 1 completa: 7 bloques, 2 h 15 min |
 | `teacher.html` | Panel docente: avance, tiempo, notas sugeridas, alertas, exportar CSV |
-| `about.html` | Presentación para instituciones: ficha académica y estructura |
+| `project-lab.html` | Project Lab: centro de recursos del proyecto integrador (sin gestión de entregas) |
+| `about.html` | Presentación para instituciones: arquitectura, evaluación y trazabilidad |
+
+## Master Unit Template v1
+
+- **7 bloques (135 min):** Explore 10 · Understand 25 · Learn the Language 35 · Practice 20 · Interact 20 · Produce 15 · Check Your Learning 10.
+- **Códigos:** cada actividad tiene un código `E01-U01-B03-A07` con su LO (learning outcome, resultado de aprendizaje), habilidad, objetivo lingüístico, categoría, modo y nivel de contenido (core, refuerzo o ampliación).
+- **Modos:** Learning Mode (intentos ilimitados, pistas y transcripción) y Assessment Mode (2 intentos, 2 reproducciones de audio, sin transcripción, retroalimentación al final).
+- **Micro Quiz:** 15 preguntas de un banco de 30 con la misma distribución en cada intento (gramática 5, vocabulario 3, lenguaje funcional 3, reconocimiento de errores 2, aplicación 2); cuenta el mejor intento.
+- **Ponderación de la unidad (provisional):** Reading 15 %, Listening 15 %, Vocabulary & Grammar 10 % (cumplimiento), Guided Practice 5 % (cumplimiento), AI Simulation 25 % y Micro Quiz 30 %.
+- **Master Assessment Rubric:** dimensiones comunes con pesos distintos para la simulación, el writing y el speaking.
+- **Reporte por competencias:** separa reconocimiento, comprensión, producción, interacción, trabajo con apoyo y autoevaluación. Si no hay evidencia suficiente muestra *Insufficient Evidence*.
 
 ## Dos modos
 
