@@ -121,6 +121,7 @@
       const sim = get("B05-A01"), wr = get("B06-A01"), sp = get("B06-A02"), intro = get("B04-A04");
       if (sim && sim.transcript) drawer.append(sec(`Simulación con Sam · ${sim.supported ? "con apoyo (" + sim.hints + " pistas)" : "independiente"} · ${sim.tries || 1} intento(s)`, h("div", { class: "msgs", style: "max-height:260px;border:1px solid var(--line);border-radius:10px" },
         ...sim.transcript.map(m => h("div", { class: "m" + (m.role === "me" ? " me" : "") }, h("div", {}, h("div", { class: "bub" }, m.text)))))));
+      drawer.append(sec("Apoyos usados", h("p", { class: "small" }, `Ayuda en español abierta ${Store.get(`units.${U.id}.spanishHelp`, 0)} vez/veces · pistas en la simulación: ${sim && sim.hints || 0}`)));
       if (intro && intro.oralText) drawer.append(sec("Presentar a un compañero · oral (formativo)", h("div", { class: "transcript" }, intro.oralText)));
       if (wr && wr.text) drawer.append(sec(`Writing #general · formativo · ${g(wr.grade)}`, h("div", { class: "transcript" }, wr.text)));
       if (sp && sp.text) drawer.append(sec(`Speaking · formativo · ${sp.seconds} s · ${g(sp.grade)}`, h("div", { class: "transcript" }, sp.text)));

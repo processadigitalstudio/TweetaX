@@ -70,6 +70,22 @@
     main.append(h("div", { class: "nav-bottom", style: "margin-top:18px" },
       cur > 0 ? h("button", { class: "btn ghost", onclick: () => go(cur - 1) }, "← " + U.blocks[cur - 1].kind) : h("span"),
       cur < U.blocks.length - 1 ? h("button", { class: "btn", onclick: () => go(cur + 1) }, U.blocks[cur + 1].kind + " →") : h("a", { class: "btn gold", href: "index.html" }, "Back to my course")));
+    spanishToggles(main);
+  }
+
+  /* Apoyo en español: oculto por defecto, se muestra solo si el estudiante lo pide */
+  const TR_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12.9 15.1l-2.5-2.5.03-.03A17.5 17.5 0 0 0 14.1 6H17V4h-7V2H8v2H1v2h11.2A15.8 15.8 0 0 1 9 11.4 15.6 15.6 0 0 1 6.7 8H4.7a17.6 17.6 0 0 0 2.98 4.6l-5.1 5 1.4 1.4L9 14l3.1 3.1.8-2zM18.5 10h-2L12 22h2l1.1-3h4.8l1.1 3h2l-4.5-12zm-2.6 7l1.6-4.3 1.6 4.3h-3.2z"/></svg>';
+  function spanishToggles(root) {
+    root.querySelectorAll(".es").forEach(el => {
+      if (el.dataset.tr) return; el.dataset.tr = 1; el.classList.add("es-hidden");
+      const b = h("button", { class: "es-btn", type: "button", title: "Ver en español", "aria-label": "Ver en español", "aria-expanded": "false", html: TR_ICON + "<span>ES</span>" });
+      b.onclick = () => {
+        const open = el.classList.toggle("es-hidden") === false;
+        b.classList.toggle("on", open); b.setAttribute("aria-expanded", open);
+        if (open) Store.set(`units.${U.id}.spanishHelp`, Store.get(`units.${U.id}.spanishHelp`, 0) + 1);
+      };
+      el.before(b);
+    });
   }
 
   /* ── utilidades de actividad ── */
@@ -683,5 +699,6 @@
   root.after(UI.footer());
   const m = location.hash.match(/#B0(\d)/); cur = m ? Math.min(U.blocks.length - 1, +m[1] - 1) : 0; curBlock = U.blocks[cur];
   renderBlock(); refreshSide();
+  new MutationObserver(() => spanishToggles(main)).observe(main, { childList: true, subtree: true });
   if (!Store.get(`units.${U.id}.started`)) Store.set(`units.${U.id}.started`, Date.now());
 })();
