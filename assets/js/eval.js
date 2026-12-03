@@ -211,9 +211,9 @@
       [/where do you live/i, "I live in Cartagena."],
       [/how are you|how's it going/i, "I'm fine, thanks!"],
       [/do you like|like your job/i, "Yes, I like my job!"],
-      [/your desk|your office|where is (the|my) desk/i, "My desk is next to your desk. 🙂"],
+      [/your desk|your office|where is (the|my) desk/i, "My desk is next to your desk. "],
       [/your name|who are you/i, "I'm Sam, Sam Ortiz."],
-      [/coffee|lunch/i, "Lunch is at 12:30. The coffee is good here! ☕"],
+      [/coffee|lunch/i, "Lunch is at 12:30. The coffee is good here! "],
       [/meeting/i, "The team meeting is on Friday at nine."],
       [/maya|manager|boss/i, "Maya is the HR manager. She's nice!"]
     ];
@@ -223,35 +223,35 @@
       else if (!st.job) out.push("What do you do? Which department are you in?");
       else if (!st.from) out.push("Where are you from?");
       else if (st.qCount < 2 && !st.invited) { st.invited = true; out.push("Do you have any questions for me?"); }
-      else if (!st.coworker && !st.coworkerAsked) { st.coworkerAsked = true; out.push("Oh, there's a new person in Marketing. Who is he? 🤔"); }
+      else if (!st.coworker && !st.coworkerAsked) { st.coworkerAsked = true; out.push("Oh, there's a new person in Marketing. Who is he? "); }
       else if (!st.coworker && st.coworkerAsked && !qn) out.push("Look at the card. Who is the new person in Marketing?");
-      else if (!qn) out.push("Well, I have a meeting soon. ☕");
+      else if (!qn) out.push("Well, I have a meeting soon. ");
     }
     return {
       state: st,
       reply(msg) {
         st.turns++;
-        if (isSpanish(msg)) return "Here we practice English. 🙂 Can you say it in English, please?";
+        if (isSpanish(msg)) return "Here we practice English. Can you say it in English, please?";
         const out = [];
         const name = findName(msg), city = findCity(msg), dept = findDept(msg);
         const greet = RX.greet.test(msg), job = RX.job.test(msg) && !CO_RX.test(msg), from = (RX.from.test(msg) || !!city) && !/he('s| is) from/i.test(msg);
         if (CO_RX.test(msg) && !st.coworker) {
           st.coworker = true;
-          out.push("Oh, Daniel! Nice. He's from Canada, right? Welcome, Daniel! 👋");
+          out.push("Oh, Daniel! Nice. He's from Canada, right? Welcome, Daniel! ");
         }
-        if (greet && !st.greeted) { st.greeted = true; out.push(name ? `Hi, ${name}! Nice to meet you.` : "Hi! 😊"); if (name) st.name = name; }
+        if (greet && !st.greeted) { st.greeted = true; out.push(name ? `Hi, ${name}! Nice to meet you.` : "Hi! "); if (name) st.name = name; }
         else if (name && !st.name && !CO_RX.test(msg)) { st.name = name; out.push(`Nice to meet you, ${name}!`); }
-        if (job && !st.job) { st.job = true; out.push(/operations/i.test(dept || "") ? "Operations? Me too! 🙌" : dept ? `${dept}? Great!` : /stud(y|ent)|university/i.test(msg) ? "A student! Great." : "Cool!"); }
-        if (from && !st.from) { st.from = true; out.push(/barranquilla/i.test(msg) ? "Barranquilla? Me too! 🎉" : city ? `${city}? Nice!` : "Nice!"); }
+        if (job && !st.job) { st.job = true; out.push(/operations/i.test(dept || "") ? "Operations? Me too! " : dept ? `${dept}? Great!` : /stud(y|ent)|university/i.test(msg) ? "A student! Great." : "Cool!"); }
+        if (from && !st.from) { st.from = true; out.push(/barranquilla/i.test(msg) ? "Barranquilla? Me too! " : city ? `${city}? Nice!` : "Nice!"); }
         let answered = 0;
         ANSWERS.forEach(([re, ans]) => { if (answered < 2 && re.test(msg)) { out.push(ans); answered++; } });
         const qn = questions(msg);
         st.qCount += Math.max(qn, answered);
-        if (!answered && qn) out.push("Hmm, I don't know. 🤔");
-        if (RX.leave.test(msg) && st.turns >= 2) { st.ended = true; out.push("See you later! Welcome to Solara! 👋"); return out.join(" "); }
+        if (!answered && qn) out.push("Hmm, I don't know. ");
+        if (RX.leave.test(msg) && st.turns >= 2) { st.ended = true; out.push("See you later! Welcome to Solara! "); return out.join(" "); }
         if (!out.length) {
           st.stuck++;
-          out.push("Sorry, I don't understand. 🙂");
+          out.push("Sorry, I don't understand. ");
           const need = !st.name ? "name" : !st.job ? "job" : !st.from ? "from" : st.qCount < 2 ? "ask" : !st.coworker ? "coworker" : null;
           if (need && st.stuck >= 1) out.push(HINTS[need]);
         }

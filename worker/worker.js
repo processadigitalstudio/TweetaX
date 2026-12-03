@@ -86,7 +86,7 @@ export default {
       if (path.endsWith("/chat")) {
         const sys = BOTS[body.bot]; if (!sys) return json({ error: "unknown bot" }, 400, H);
         const hist = (body.history || []).slice(-2 * MAX_TURNS - 1);
-        if (hist.filter(x => x.role === "me").length > MAX_TURNS) return json({ reply: "I have to go to a meeting now. Talk later! 👋" }, 200, H);
+        if (hist.filter(x => x.role === "me").length > MAX_TURNS) return json({ reply: "I have to go to a meeting now. Talk later! " }, 200, H);
         const reply = await claude(env, sys, toMessages(hist), 160);
         return json({ reply }, 200, H);
       }

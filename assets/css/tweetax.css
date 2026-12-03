@@ -345,3 +345,40 @@ table.tt tr:hover td{background:var(--olive-50);cursor:pointer}
 .es-btn:hover{border-color:var(--olive-300);color:var(--olive)}
 .es-btn.on{background:var(--olive-50);border-color:var(--olive-200);color:var(--olive)}
 .es-btn + .es{margin-top:-2px}
+
+/* Iconos simples (sin emojis) */
+.say,.say-sm{width:26px;height:26px;padding:0;border:none;background:currentColor;color:var(--olive-500);cursor:pointer;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E") center/18px no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E") center/18px no-repeat}
+.say-sm{width:20px;height:20px;-webkit-mask-size:16px;mask-size:16px;flex:none}
+.fc .say{position:absolute;top:6px;right:6px;opacity:1;font-size:0}
+.opt.spk::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:var(--olive-500);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.recbtn{font-size:26px;display:grid;place-items:center}
+.recbtn:not(.on)::before{content:"";width:40%;height:40%;background:#fff;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.recbtn.sm{font-size:16px}
+
+/* Reproductor de video */
+.video{user-select:none}
+.video .subs{bottom:64px}
+.vplay span{display:grid;place-items:center}
+.vplay span svg{width:38px;height:38px}
+.vbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,rgba(15,18,12,.85));color:#fff}
+.vb{border:none;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;padding:4px;border-radius:6px;opacity:.9}
+.vb:hover{background:rgba(255,255,255,.15);opacity:1}
+.vb.txt{font:700 12px var(--font-b);padding:4px 7px;border:1px solid rgba(255,255,255,.4)}
+.vb.on{background:rgba(255,255,255,.22)}
+.vtrack{flex:1;height:6px;background:rgba(255,255,255,.3);border-radius:99px;position:relative;cursor:pointer}
+.vtrack i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);border-radius:99px}
+.vmark{position:absolute;top:0;width:2px;height:6px;background:rgba(0,0,0,.35)}
+.vtime{font:600 12px var(--font-b);white-space:nowrap;opacity:.9}
+.video:fullscreen{border-radius:0}
+
+/* Botón ES junto al texto */
+.es-btn{margin:0 0 0 8px;vertical-align:2px}
+h3 .es-btn{font-size:11px}
+.fc .say{z-index:5;transform:translateZ(1px)}
+.fc .say{background:var(--olive-500);opacity:1;width:24px;height:24px}

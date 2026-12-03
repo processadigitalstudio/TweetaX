@@ -87,7 +87,7 @@
         c.sufficient ? h("div", { class: "bar" }, h("i", { style: `width:${c.value * 100}%` })) : null,
         h("div", { class: "wrapflex small", style: "margin-top:6px" }, ...Object.keys(T).map(tp => c.evidence[tp] ? h("span", { class: "pill" }, `${T[tp]}: ${Math.round(c.evidence[tp].value * 100)}%${c.evidence[tp].supported ? " · with support" : ""}`) : h("span", { class: "pill", style: "opacity:.5" }, `${T[tp]}: —`)),
           h("span", { class: "pill gold" }, "Self: " + (S[c.self] || "—"))),
-        c.note ? h("div", { class: "small", style: "margin-top:6px;color:var(--warn)" }, "⚠ " + c.note) : null));
+        c.note ? h("div", { class: "small", style: "margin-top:6px;color:var(--warn)" }, "" + c.note) : null));
     });
     if (student) t.append(h("p", { class: "small muted" }, "Insufficient Evidence means we need more evidence before showing a percentage. The quiz does not certify a CEFR level."));
     return t;

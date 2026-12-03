@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="assets/css/tweetax.css?v=202612022250">
+<link rel="stylesheet" href="assets/css/tweetax.css?v=202612022259">
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="assets/js/config.js?v=202612022250"></script>
-<script src="assets/js/common.js?v=202612022250"></script>
-<script src="assets/js/store.js?v=202612022250"></script>
+<script src="assets/js/config.js?v=202612022259"></script>
+<script src="assets/js/common.js?v=202612022259"></script>
+<script src="assets/js/store.js?v=202612022259"></script>
 <script>
 (function () {
   const { h, speak, toast } = UI;
@@ -44,13 +44,13 @@ Processa Digital Studio · TweetaX`;
         ...[["1 · Introductions at Work", "Professional introduction"], ["2 · My Company", "Describing an organization"], ["3 · Daily Routines", "Describing responsibilities"], ["5 · Professional Emails", "Professional email models"],
             ["8 · Past Projects", "Describing experiences"], ["9 · Skills and CV", "Identifying your skills"], ["10 · Plans and Goals", "Professional goals"], ["11 · Cover Letter", "Explaining your motivations"], ["12 · Team Presentation", "Preparing your presentation"]].map(([u, t]) => h("tr", {}, h("td", {}, u), h("td", {}, t)))),
       h("p", { class: "small muted", style: "margin-top:8px" }, "These are transfer opportunities, not 12 required deliverables.")],
-    "Model & Examples": () => [h("h2", {}, "Model & Examples"), h("div", { class: "pcard", style: "max-width:520px" }, h("div", { class: "cov" }), h("div", { class: "pb" }, h("div", { class: "pav" }, "VG"), h("h3", {}, "Valentina Gómez"), h("div", { class: "hl" }, "Business Administration Student | Interested in logistics"), h("div", { class: "small muted" }, "📍 Cartagena, Colombia · Spanish (native) · English (A1+)"), h("p", { style: "margin-top:8px;font-size:15px" }, "I'm a Business Administration student. I'm interested in logistics and international business. I'm happy to work with new people."))),
-      h("button", { class: "btn sm ghost", style: "margin-top:12px", onclick: () => speak("I'm a Business Administration student. I'm interested in logistics and international business. I'm happy to work with new people.") }, "🔊 Listen to the model")],
-    "Templates & Resources": () => [h("h2", {}, "Templates & Resources"), h("div", { class: "card pad" }, h("h3", {}, "📄 Professional profile template"), h("p", { class: "muted" }, "Download the template and complete it with your teacher's guidance."),
+    "Model & Examples": () => [h("h2", {}, "Model & Examples"), h("div", { class: "pcard", style: "max-width:520px" }, h("div", { class: "cov" }), h("div", { class: "pb" }, h("div", { class: "pav" }, "VG"), h("h3", {}, "Valentina Gómez"), h("div", { class: "hl" }, "Business Administration Student | Interested in logistics"), h("div", { class: "small muted" }, "Cartagena, Colombia · Spanish (native) · English (A1+)"), h("p", { style: "margin-top:8px;font-size:15px" }, "I'm a Business Administration student. I'm interested in logistics and international business. I'm happy to work with new people."))),
+      h("button", { class: "btn sm ghost", style: "margin-top:12px", onclick: () => speak("I'm a Business Administration student. I'm interested in logistics and international business. I'm happy to work with new people.") }, "Listen to the model")],
+    "Templates & Resources": () => [h("h2", {}, "Templates & Resources"), h("div", { class: "card pad" }, h("h3", {}, "Professional profile template"), h("p", { class: "muted" }, "Download the template and complete it with your teacher's guidance."),
       h("button", { class: "btn", onclick: () => { const a = h("a", { href: URL.createObjectURL(new Blob([template], { type: "text/plain;charset=utf-8" })), download: "TweetaX_E1_Professional_Profile_Template.txt" }); document.body.append(a); a.click(); a.remove(); } }, "⬇ Download template"))],
     "Language Toolkit": () => [h("h2", {}, "Language Toolkit"), h("div", { class: "gr-grid" },
       ...[["Introduce yourself", ["My name is…", "I'm a / an…", "I'm in (department).", "I'm from…"]], ["Interests", ["I'm interested in…", "I like working with…"]], ["Studies & work", ["I'm a Business Administration student.", "I'm an intern in Operations."]], ["Polite closing", ["Nice to meet you!", "Thank you!"]]]
-        .map(([t, l]) => h("div", { class: "gr-card" }, h("h4", {}, t), ...l.map(x => h("div", { class: "row", style: "gap:6px;margin:4px 0" }, h("button", { class: "say-sm", onclick: () => speak(x.replace("…", "")) }, "🔊"), x)))))],
+        .map(([t, l]) => h("div", { class: "gr-card" }, h("h4", {}, t), ...l.map(x => h("div", { class: "row", style: "gap:6px;margin:4px 0" }, h("button", { class: "say-sm", onclick: () => speak(x.replace("…", "")) }, ""), x)))))],
     "Assessment Rubric": () => [h("h2", {}, "Assessment Rubric (for reference)"), h("p", {}, "Your teacher uses these criteria to evaluate the final project outside TweetaX."),
       h("table", { class: "tbl" }, h("tr", {}, h("th", {}, "Criterion"), h("th", {}, "What the teacher looks for")),
         ...[["Task Achievement", "The profile includes all required parts."], ["Grammatical Accuracy", "Correct use of the structures of the elective."], ["Lexical Resource", "Professional vocabulary appropriate to the level."], ["Coherence & Organization", "Clear order and connected ideas."], ["Pronunciation & Intelligibility", "The oral presentation is easy to understand."]].map(([c, d]) => h("tr", {}, h("td", {}, h("b", {}, c)), h("td", {}, d)))),
@@ -64,7 +64,7 @@ Processa Digital Studio · TweetaX`;
   app.append(
     h("div", { class: "hero", style: "grid-template-columns:1fr" }, h("div", {}, h("div", { class: "pill gold", style: "margin-bottom:10px" }, "Project Lab · Elective 1"),
       h("h1", {}, "From Learning to Doing"), h("p", { style: "opacity:.88;max-width:760px" }, "Guides, models, templates and language for your integrated project. You develop and present the project with your teacher, outside TweetaX."))),
-    h("div", { class: "note small", style: "margin-top:16px" }, "ℹ️ Provisional example: the professional profile illustrates how Project Lab works. The final integrated product of each elective will be validated with Tweetalig."),
+    h("div", { class: "note small", style: "margin-top:16px" }, "ℹProvisional example: the professional profile illustrates how Project Lab works. The final integrated product of each elective will be validated with Tweetalig."),
     nav, content,
     h("div", { class: "card pad", style: "margin-top:20px" }, h("h3", {}, "Alcance funcional de Project Lab"), h("p", { class: "small muted" }, "Centro de recursos pedagógicos, no un módulo de gestión de proyectos."),
       h("div", { class: "grid2" },

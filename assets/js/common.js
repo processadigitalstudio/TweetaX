@@ -78,5 +78,11 @@
   function initials(name) { return (name || "?").split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase(); }
   function fmtMin(m) { const hh = Math.floor(m / 60), mm = Math.round(m % 60); return hh ? `${hh} h ${mm ? mm + " min" : ""}`.trim() : `${mm} min`; }
 
-  window.UI = { h, esc, shuffle, speak, stopSpeak, toast, topbar, footer, initials, fmtMin };
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
+    text: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>',
+    full: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M5 5h5v2H7v3H5zm9 0h5v5h-2V7h-3zM5 14h2v3h3v2H5zm12 3v-3h2v5h-5v-2z"/></svg>'
+  };
+  window.UI = { ICON, h, esc, shuffle, speak, stopSpeak, toast, topbar, footer, initials, fmtMin };
 })();

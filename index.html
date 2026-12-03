@@ -8,17 +8,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="assets/css/tweetax.css?v=202612022250">
+<link rel="stylesheet" href="assets/css/tweetax.css?v=202612022259">
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="assets/js/config.js?v=202612022250"></script>
-<script src="assets/js/common.js?v=202612022250"></script>
-<script src="assets/js/store.js?v=202612022250"></script>
-<script src="assets/js/eval.js?v=202612022250"></script>
-<script src="assets/js/ai.js?v=202612022250"></script>
-<script src="assets/js/units/e1u1.js?v=202612022250"></script>
-<script src="assets/js/report.js?v=202612022250"></script>
+<script src="assets/js/config.js?v=202612022259"></script>
+<script src="assets/js/common.js?v=202612022259"></script>
+<script src="assets/js/store.js?v=202612022259"></script>
+<script src="assets/js/eval.js?v=202612022259"></script>
+<script src="assets/js/ai.js?v=202612022259"></script>
+<script src="assets/js/units/e1u1.js?v=202612022259"></script>
+<script src="assets/js/report.js?v=202612022259"></script>
 <script>
 (function () {
   const { h, fmtMin } = UI; const U = window.UNIT; const C = window.TWEETAX_CONFIG;
@@ -35,7 +35,7 @@
   UNITS.forEach((t, i) => {
     const n = i + 1;
     if (n === 1) grid.append(h("a", { class: "unit open", href: "unit.html" + (next ? "#" + next.id : "") }, h("span", { class: "tag" }, "Unit 1 · Open"), h("b", {}, t), h("span", {}, "A1 / A1+ · Coworkers"), h("div", { class: "st" }, h("div", { class: "bar" }, h("i", { style: `width:${pct}%` })), h("div", { style: "margin-top:4px" }, pct + "% complete"))));
-    else grid.append(h("div", { class: "unit lock" }, h("span", { class: "tag" }, "Unit " + n), h("b", {}, t), CHK[n] ? h("span", {}, CHK[n]) : h("span", {}, "Coworkers"), h("span", { class: "st" }, "🔒 Coming soon")));
+    else grid.append(h("div", { class: "unit lock" }, h("span", { class: "tag" }, "Unit " + n), h("b", {}, t), CHK[n] ? h("span", {}, CHK[n]) : h("span", {}, "Coworkers"), h("span", { class: "st" }, "Coming soon")));
   });
   const g = Report.unitGrade(U, get);
   const comp = Report.competency(U, get);
@@ -54,8 +54,8 @@
       h("div", { style: "display:flex;flex-direction:column;gap:20px" },
         h("div", { class: "card pad" }, h("h3", {}, "Your units"), grid),
         h("div", { class: "grid2" },
-          h("a", { class: "card pad", href: "project-lab.html", style: "text-decoration:none;color:inherit" }, h("div", { class: "pill gold" }, "Resource center"), h("h3", { style: "margin-top:8px" }, "🧭 Project Lab"), h("p", { class: "muted small" }, "Guides, models, templates and language for your integrated project. You develop it with your teacher.")),
-          h("div", { class: "card pad" }, h("div", { class: "pill" }, "Independent module"), h("h3", { style: "margin-top:8px" }, "🎯 GEP Preparation"), h("p", { class: "muted small" }, "Exam practice included in your autonomous hours. It does not count in the Business English grade."), h("span", { class: "small muted" }, "🔒 Coming soon")))),
+          h("a", { class: "card pad", href: "project-lab.html", style: "text-decoration:none;color:inherit" }, h("div", { class: "pill gold" }, "Resource center"), h("h3", { style: "margin-top:8px" }, "Project Lab"), h("p", { class: "muted small" }, "Guides, models, templates and language for your integrated project. You develop it with your teacher.")),
+          h("div", { class: "card pad" }, h("div", { class: "pill" }, "Independent module"), h("h3", { style: "margin-top:8px" }, "GEP Preparation"), h("p", { class: "muted small" }, "Exam practice included in your autonomous hours. It does not count in the Business English grade."), h("span", { class: "small muted" }, "Coming soon")))),
       h("div", { style: "display:flex;flex-direction:column;gap:20px" },
         h("div", { class: "card pad" }, h("h3", {}, "Unit 1 · your path"), ...steps),
         h("div", { class: "card pad" }, h("h3", {}, "Your learning outcomes"),

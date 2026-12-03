@@ -53,7 +53,7 @@
     const b = U.blocks[cur]; curBlock = b; main.innerHTML = "";
     main.append(h("div", { class: "card pad" }, h("div", { class: "blockhead" },
       h("div", {}, h("div", { class: "kind" }, `${String(b.n).padStart(2, "0")} · ${b.kind} · ${b.focus}`), h("h2", {}, b.title), h("p", {}, b.intro), h("p", { class: "es" }, b.introEs)),
-      h("span", { class: "pill gold" }, `⏱ ${b.minutes} min`))));
+      h("span", { class: "pill gold" }, `${b.minutes} min`))));
     b.activities.forEach(a => {
       const box = h("section", { class: "card pad act" + (a.tier !== "core" ? " opt" : ""), style: "margin-top:16px" });
       box.append(h("div", { class: "acthead" }, h("h3", {}, a.title), h("span", { id: "pill-" + a.id, class: "pill", style: "margin-left:auto" }, "")),
@@ -66,7 +66,7 @@
       (R[a.type] || (() => box.append("Unknown activity")))(a, box);
       refreshPill(a);
     });
-    if (cur === 3 || cur === 5) main.append(h("a", { class: "card pad pc-link", href: "project-lab.html" }, h("b", {}, "🧭 Project Lab"), " · Guides, models and templates for your integrated project →"));
+    if (cur === 3 || cur === 5) main.append(h("a", { class: "card pad pc-link", href: "project-lab.html" }, h("b", {}, "Project Lab"), " · Guides, models and templates for your integrated project →"));
     main.append(h("div", { class: "nav-bottom", style: "margin-top:18px" },
       cur > 0 ? h("button", { class: "btn ghost", onclick: () => go(cur - 1) }, "← " + U.blocks[cur - 1].kind) : h("span"),
       cur < U.blocks.length - 1 ? h("button", { class: "btn", onclick: () => go(cur + 1) }, U.blocks[cur + 1].kind + " →") : h("a", { class: "btn gold", href: "index.html" }, "Back to my course")));
@@ -84,13 +84,16 @@
         b.classList.toggle("on", open); b.setAttribute("aria-expanded", open);
         if (open) Store.set(`units.${U.id}.spanishHelp`, Store.get(`units.${U.id}.spanishHelp`, 0) + 1);
       };
-      el.before(b);
+      /* el botón va al lado del texto en inglés al que traduce */
+      let target = el.previousElementSibling;
+      if (target && target.classList.contains("acthead")) target = target.querySelector("h3");
+      if (target && /^(P|H2|H3|B|DIV)$/.test(target.tagName)) target.append(b); else el.before(b);
     });
   }
 
   /* ── utilidades de actividad ── */
   const Btn = (label, onclick, cls = "btn sm") => h("button", { class: cls, style: "margin-top:12px", onclick }, label);
-  const Result = (score, max, msg) => h("div", { class: "result" }, h("span", { class: "pill " + (score === max ? "ok" : "gold") }, `${score} / ${max}`), msg || (score === max ? "Perfect! 🎉" : "Check the answers in green. You can try again."));
+  const Result = (score, max, msg) => h("div", { class: "result" }, h("span", { class: "pill " + (score === max ? "ok" : "gold") }, `${score} / ${max}`), msg || (score === max ? "Perfect! " : "Check the answers in green. You can try again."));
   function emailView(a) {
     const p = P.maya;
     return h("div", { class: "mail", style: "margin-bottom:14px" },
@@ -155,8 +158,8 @@
   /* Grabadora reutilizable: audio + transcripción del navegador */
   function Recorder({ seconds = 45, compact = false, onDone }) {
     const timer = h("div", { class: "timer" + (compact ? " sm" : "") }, fmtS(seconds));
-    const rec = h("button", { class: "recbtn" + (compact ? " sm" : ""), title: "Record" }, "🎙");
-    const status = h("div", { class: "muted small" }, "Press 🎙 and speak.");
+    const rec = h("button", { class: "recbtn" + (compact ? " sm" : ""), title: "Record" }, "");
+    const status = h("div", { class: "muted small" }, "Press and speak.");
     const tr = h("div", { class: "transcript muted" + (compact ? " hide" : "") }, "Your words will appear here…");
     const audio = h("audio", { controls: true, class: "hide", style: "width:100%" });
     const typed = h("textarea", { class: "big hide", placeholder: "Your browser can't transcribe audio. Type what you said." });
@@ -181,7 +184,7 @@
       iv = setInterval(() => { const left = Math.max(0, seconds - Math.floor((Date.now() - t0) / 1000)); timer.textContent = fmtS(left); if (!left) stop(); }, 250);
     }
     function stop() {
-      if (!on) return; on = false; clearInterval(iv); rec.classList.remove("on"); rec.textContent = "🎙";
+      if (!on) return; on = false; clearInterval(iv); rec.classList.remove("on"); rec.textContent = "";
       try { recog && recog.stop(); } catch (e) {} try { media && media.state !== "inactive" && media.stop(); } catch (e) {}
       const secs = Math.max(1, Math.round((Date.now() - t0) / 1000));
       setTimeout(() => {
@@ -205,46 +208,61 @@
     },
 
     video(a, box) {
+      /* Reproductor: en producción usa el MP4 y los subtítulos .vtt del activo; aquí, escena animada con voces del navegador */
       const chars = [...new Set(a.scenes.map(s => s.who))].filter(w => w !== "narrator");
       const scene = h("div", { class: "scene " + a.scenes[0].bg });
       [h("div", { class: "deco", style: "left:6%;top:12%;width:22%;height:30%;background:rgba(255,255,255,.55)" }), h("div", { class: "deco", style: "right:8%;top:10%;width:16%;height:22%;background:rgba(59,74,42,.18)" }), h("div", { class: "deco", style: "left:0;right:0;bottom:22%;height:6%;background:rgba(0,0,0,.08);border-radius:0" })].forEach(d => scene.append(d));
       const charEls = {};
       chars.forEach((w, i) => {
         const p = P[w]; const left = 10 + i * (80 / Math.max(1, chars.length - 1));
-        const el = h("div", { class: "v-char", style: `left:calc(${left}% - 52px)` }, h("div", { class: "head", style: `background:${p.color}` }, p.initials), h("div", { class: "body", style: `background:${p.color};opacity:.85` }), h("div", { class: "lbl" }, w === "newemp" ? "You" : `${p.name}`));
+        const el = h("div", { class: "v-char", style: `left:calc(${left}% - 52px)` }, h("div", { class: "head", style: `background:${p.color}` }, p.initials), h("div", { class: "body", style: `background:${p.color};opacity:.85` }), h("div", { class: "lbl" }, w === "newemp" ? "You" : p.name));
         charEls[w] = el; scene.append(el);
       });
-      const subs = h("div", { class: "subs" }, "Press play ▶");
-      const play = h("button", { class: "vplay", "aria-label": "Play" }, h("span", {}, "▶"));
-      const v = h("div", { class: "video" }, scene, h("div", { class: "vtitle" }, "🎬 " + a.title), subs, play);
-      const bar = h("i", { style: "width:0" });
-      const btnP = h("button", { class: "btn sm ghost" }, "⏸ Pause");
-      const btnR = h("button", { class: "btn sm ghost" }, "↺ Restart");
-      const speed = h("select", { class: "sel", title: "Speed" }, h("option", { value: "0.8" }, "Speed 0.8×"), h("option", { value: "1", selected: true }, "Speed 1×"));
-      const subT = h("button", { class: "btn sm ghost" }, "CC on");
-      const trBtn = h("button", { class: "btn sm ghost" }, "Transcript");
+      const dur = a.scenes.map(s => Math.max(2.2, s.text.split(/\s+/).length / 2.4 + 0.6));
+      const total = dur.reduce((x, y) => x + y, 0);
+      const startAt = i => dur.slice(0, i).reduce((x, y) => x + y, 0);
+      const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+      const subs = h("div", { class: "subs hide" });
+      const big = h("button", { class: "vplay", "aria-label": "Play" }, h("span", { html: UI.ICON.play }));
+      const pp = h("button", { class: "vb", "aria-label": "Play", html: UI.ICON.play });
+      const fill = h("i"); const track = h("div", { class: "vtrack" }, fill, ...a.scenes.map((s, i) => h("span", { class: "vmark", style: `left:${100 * startAt(i) / total}%` })));
+      const time = h("span", { class: "vtime" }, `0:00 / ${fmt(total)}`);
+      const speed = h("button", { class: "vb txt", title: "Speed" }, "1×");
+      const cc = h("button", { class: "vb txt on", title: "Subtitles" }, "CC");
+      const trB = h("button", { class: "vb", title: "Transcript", html: UI.ICON.text });
+      const fs = h("button", { class: "vb", title: "Full screen", html: UI.ICON.full });
+      const bar = h("div", { class: "vbar" }, pp, track, time, speed, cc, trB, fs);
+      const v = h("div", { class: "video" }, scene, subs, big, bar);
       const trBox = h("div", { class: "transcript hide", style: "margin-top:10px" }, ...a.scenes.map(s => h("div", { html: `<b>${s.who === "narrator" ? "Narrator" : s.who === "newemp" ? "New employee" : P[s.who].name.split(" ")[0]}:</b> ${esc(s.text)}` })));
-      box.append(v, h("div", { class: "vctrl" }, btnP, btnR, speed, subT, trBtn, h("div", { class: "bar" }, bar)), trBox,
-        h("p", { class: "small muted", style: "margin-top:8px" }, "Demo video: animated scene with synthetic voices, English subtitles, speed control and transcript. The final version uses a produced video."));
-      let i = 0, playing = false, token = 0;
+      box.append(v, trBox);
+      let i = 0, playing = false, token = 0, rate = 1, ccOn = true, t0 = 0, raf;
+      const setIcon = () => { pp.innerHTML = playing ? UI.ICON.pause : UI.ICON.play; big.classList.toggle("hide", playing); };
+      function progress() {
+        const t = Math.min(total, startAt(i) + (playing ? (Date.now() - t0) / 1000 * rate : 0));
+        fill.style.width = (100 * t / total) + "%"; time.textContent = `${fmt(t)} / ${fmt(total)}`;
+        if (playing) raf = requestAnimationFrame(progress);
+      }
       async function run() {
-        const my = ++token; playing = true; play.classList.add("hide"); btnP.textContent = "⏸ Pause";
+        const my = ++token; playing = true; setIcon();
         while (i < a.scenes.length && my === token) {
           const s = a.scenes[i]; scene.className = "scene " + s.bg;
           Object.entries(charEls).forEach(([w, el]) => { el.classList.toggle("on", w === s.who); el.classList.toggle("talk", w === s.who); });
-          const p = Object.assign({}, P[s.who], { rate: (P[s.who].rate || .9) * +speed.value });
+          const p = Object.assign({}, P[s.who], { rate: (P[s.who].rate || .9) * rate });
           subs.innerHTML = (s.who === "narrator" ? "" : `<b>${s.who === "newemp" ? "You" : p.name}:</b> `) + s.text;
-          bar.style.width = (100 * (i + 1) / a.scenes.length) + "%";
+          subs.classList.toggle("hide", !ccOn);
+          t0 = Date.now(); cancelAnimationFrame(raf); progress();
           await speak(s.text, p); if (my !== token) return;
-          await new Promise(r => setTimeout(r, 400)); i++;
+          await new Promise(r => setTimeout(r, 350)); i++;
         }
-        if (my === token) { playing = false; Object.values(charEls).forEach(el => el.classList.remove("talk")); play.classList.remove("hide"); play.firstChild.textContent = "↺"; i = 0; save(a, { watched: true }); }
+        if (my === token) { playing = false; setIcon(); Object.values(charEls).forEach(el => el.classList.remove("talk")); i = 0; fill.style.width = "100%"; save(a, { watched: true }); }
       }
-      play.onclick = run;
-      btnP.onclick = () => { if (playing) { token++; stopSpeak(); playing = false; btnP.textContent = "▶ Resume"; } else run(); };
-      btnR.onclick = () => { token++; stopSpeak(); i = 0; run(); };
-      subT.onclick = () => { subs.classList.toggle("hide"); subT.textContent = subs.classList.contains("hide") ? "CC off" : "CC on"; };
-      trBtn.onclick = () => { trBox.classList.toggle("hide"); save(a, { transcript: true }); };
+      function pause() { token++; stopSpeak(); playing = false; setIcon(); cancelAnimationFrame(raf); }
+      big.onclick = pp.onclick = () => playing ? pause() : run();
+      track.onclick = e => { const r = track.getBoundingClientRect(); const t = (e.clientX - r.left) / r.width * total; let k = 0; while (k < a.scenes.length - 1 && startAt(k + 1) <= t) k++; i = k; const was = playing; pause(); if (was || true) run(); };
+      speed.onclick = () => { rate = rate === 1 ? 0.8 : 1; speed.textContent = rate + "×"; };
+      cc.onclick = () => { ccOn = !ccOn; cc.classList.toggle("on", ccOn); subs.classList.toggle("hide", !ccOn || !subs.innerHTML); };
+      trB.onclick = () => { trBox.classList.toggle("hide"); trB.classList.toggle("on"); save(a, { transcript: true }); };
+      fs.onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else v.requestFullscreen && v.requestFullscreen(); };
     },
 
     mcq(a, box) {
@@ -262,7 +280,7 @@
         const d = h("select", { class: "sel" }, h("option", { value: "" }, "…"), ...a.depts.map(o => h("option", { value: o }, o)));
         sels.push([j, r.job], [d, r.dept]); tb.append(h("tr", {}, h("td", {}, h("b", {}, r.name)), h("td", {}, j), h("td", {}, d)));
       });
-      box.append(h("div", { class: "doc" }, h("div", { class: "dh" }, "📄 ", h("b", {}, "Team directory · Operations"), h("span", { class: "muted", style: "margin-left:auto" }, "Use the email above")), h("div", { style: "padding:10px" }, t)),
+      box.append(h("div", { class: "doc" }, h("div", { class: "dh" }, "", h("b", {}, "Team directory · Operations"), h("span", { class: "muted", style: "margin-left:auto" }, "Use the email above")), h("div", { style: "padding:10px" }, t)),
         Btn("Check", () => { let r = 0; sels.forEach(([s, ans]) => { const ok = s.value === ans; s.classList.toggle("right", ok); s.classList.toggle("wrong", !ok); if (ok) r++; }); box.querySelector(".result")?.remove(); box.append(Result(r, sels.length)); save(a, { score: r, max: sels.length }); }));
     },
 
@@ -303,10 +321,10 @@
         const c = h("div", { class: "fc tall", onclick: () => { c.classList.toggle("flip"); seen.add(i); if (seen.size === a.productive.length && !get(Report.key(curBlock, a))) save(a, { seen: seen.size }); } },
           h("div", { class: "in" }, h("div", { class: "f" }, h("div", {}, h("div", {}, en), h("div", { class: "small muted", style: "font-weight:500;margin-top:6px" }, def))),
             h("div", { class: "b" }, h("div", {}, h("div", {}, es), h("div", { style: "font-weight:500;font-style:italic;margin-top:6px" }, ex)))),
-          h("button", { class: "say", title: "Listen", onclick: (e) => { e.stopPropagation(); speak(`${en.replace(/\(.*\)/, "")}. ${ex}`); } }, "🔊"));
+          h("button", { class: "say", title: "Listen", onclick: (e) => { e.stopPropagation(); speak(`${en.replace(/\(.*\)/, "")}. ${ex}`); } }, ""));
         grid.append(c);
       });
-      box.append(grid, h("p", { class: "small muted", style: "margin-top:8px" }, "Tap a card to see the translation and an example. Tap 🔊 to listen."),
+      box.append(grid, h("p", { class: "small muted", style: "margin-top:8px" }, "Tap a card to see the translation and an example. Tap to listen."),
         h("div", { class: "gr-card", style: "margin-top:10px" }, h("b", {}, "Recognize only (receptive): "), a.receptive.join(" · ")));
     },
 
@@ -374,7 +392,7 @@
     },
 
     functional(a, box) {
-      box.append(h("div", { class: "gr-grid" }, ...a.groups.map(([g, list]) => h("div", { class: "gr-card" }, h("h4", {}, g), ...list.map(t => h("div", { class: "row", style: "gap:6px;margin:4px 0" }, h("button", { class: "say-sm", onclick: () => speak(t) }, "🔊"), t))))),
+      box.append(h("div", { class: "gr-grid" }, ...a.groups.map(([g, list]) => h("div", { class: "gr-card" }, h("h4", {}, g), ...list.map(t => h("div", { class: "row", style: "gap:6px;margin:4px 0" }, h("button", { class: "say-sm", onclick: () => speak(t) }, ""), t))))),
         h("p", { class: "note small", style: "margin-top:10px", html: a.note }),
         h("h4", { style: "margin-top:14px" }, "Model dialogue"),
         h("div", { class: "cr" }, ...a.dialogue.map(([w, t]) => h("div", { class: "m" + (w === "newemp" ? " me" : ""), style: "margin:6px 0" }, h("div", { class: "avatar sm", style: `background:${P[w].color}` }, w === "newemp" ? "AL" : P[w].initials), h("div", {}, h("div", { class: "n" }, w === "newemp" ? "Alex" : "Sam"), h("div", { class: "bub" }, t))))),
@@ -383,9 +401,9 @@
 
     pronunciation(a, box) {
       let n = 0;
-      box.append(h("h4", {}, "Contractions"), h("div", { class: "wrapflex" }, ...a.contractions.map(([w, ipa]) => h("button", { class: "opt", onclick: () => speak(w) }, `🔊 ${w} `, h("span", { class: "muted" }, ipa)))),
+      box.append(h("h4", {}, "Contractions"), h("div", { class: "wrapflex" }, ...a.contractions.map(([w, ipa]) => h("button", { class: "opt spk", onclick: () => speak(w) }, `${w} `, h("span", { class: "muted" }, ipa)))),
         h("p", { class: "small muted" }, "Approximate American English models; other accents are also correct."),
-        h("h4", { style: "margin-top:12px" }, "Word stress"), h("div", { class: "wrapflex" }, ...a.stress.map(([s, w]) => h("button", { class: "opt", onclick: () => speak(w) }, "🔊 ", h("span", { html: s.replace(/([A-Z]{2,})/g, "<b>$1</b>") })))),
+        h("h4", { style: "margin-top:12px" }, "Word stress"), h("div", { class: "wrapflex" }, ...a.stress.map(([s, w]) => h("button", { class: "opt spk", onclick: () => speak(w) }, h("span", { html: s.replace(/([A-Z]{2,})/g, "<b>$1</b>") })))),
         h("h4", { style: "margin-top:12px" }, "Listen, record and compare"));
       a.repeat.forEach(t => {
         const status = h("span", { class: "small muted" });
@@ -430,7 +448,7 @@
         });
         db.append(line);
       });
-      box.append(h("div", { class: "doc" }, h("div", { class: "dh" }, "📄 ", h("b", {}, "Employee directory – draft"), h("span", { class: "muted", style: "margin-left:auto" }, "Shared by Maya Chen")), db));
+      box.append(h("div", { class: "doc" }, h("div", { class: "dh" }, "", h("b", {}, "Employee directory – draft"), h("span", { class: "muted", style: "margin-left:auto" }, "Shared by Maya Chen")), db));
     },
 
     orderlines(a, box) {
@@ -440,7 +458,7 @@
         h("div", { class: "ar" }, h("button", { onclick: () => { if (k > 0) { [order[k - 1], order[k]] = [order[k], order[k - 1]]; draw(); } } }, "▲"), h("button", { onclick: () => { if (k < order.length - 1) { [order[k + 1], order[k]] = [order[k], order[k + 1]]; draw(); } } }, "▼")),
         h("b", { style: "width:42px" }, o.l[0] + ":"), h("span", {}, o.l[1])))); };
       draw();
-      box.append(list, Btn("Check", () => { const r = order.filter((o, k) => o.i === k).length; list.classList.toggle("right", r === order.length); box.querySelector(".result")?.remove(); box.append(Result(r, order.length, r === order.length ? "Perfect order! 🎉" : "Some lines are in the wrong place. Try again.")); save(a, { score: r, max: order.length }); }));
+      box.append(list, Btn("Check", () => { const r = order.filter((o, k) => o.i === k).length; list.classList.toggle("right", r === order.length); box.querySelector(".result")?.remove(); box.append(Result(r, order.length, r === order.length ? "Perfect order! " : "Some lines are in the wrong place. Try again.")); save(a, { score: r, max: order.length }); }));
     },
 
     introduce(a, box) {
@@ -472,21 +490,21 @@
       const ta = h("textarea", { placeholder: "Write your message in English… (Enter to send)", rows: 1 });
       const send = h("button", { class: "btn" }, "Send");
       const hintBox = h("div", { class: "chips hide" }, ...a.hints.map(t => h("button", { class: "chip", onclick: () => { hintsUsed++; ta.value = (ta.value ? ta.value + " " : "") + t.replace(" …", " "); ta.focus(); } }, t)));
-      const hintBtn = h("button", { class: "chip", style: "margin:0 12px 12px", onclick: () => { hintBox.classList.toggle("hide"); hintBtn.textContent = hintBox.classList.contains("hide") ? "💡 Show hints (optional)" : "Hide hints"; } }, "💡 Show hints (optional)");
+      const hintBtn = h("button", { class: "chip", style: "margin:0 12px 12px", onclick: () => { hintBox.classList.toggle("hide"); hintBtn.textContent = hintBox.classList.contains("hide") ? "Show hints (optional)" : "Hide hints"; } }, "Show hints (optional)");
       const missionBox = h("div", {}); const counter = h("div", { class: "counter muted" });
       const fbBtn = h("button", { class: "btn gold", style: "width:100%;margin-top:14px" }, "Finish & get feedback");
       const restart = h("button", { class: "btn ghost sm", style: "width:100%;margin-top:8px" }, "↺ Start again");
       const fbWrap = h("div", {});
       const c = a.card;
       const cardEl = h("div", { class: "idcard", style: "margin-top:14px;background:#fff" }, h("div", { class: "avatar", style: `background:${P[c.who].color}` }, P[c.who].initials), h("div", {}, h("div", { class: "small muted" }, c.title), h("b", {}, c.name), h("div", { class: "small" }, c.job), h("div", { class: "small" }, `Department: ${c.dept}`), h("div", { class: "small" }, `From: ${c.from}`)));
-      const sideEl = h("div", { class: "ws-side" }, h("div", { class: "wsn" }, "🏢 " + a.workspace.name),
+      const sideEl = h("div", { class: "ws-side" }, h("div", { class: "wsn" }, "" + a.workspace.name),
         h("div", { class: "sec" }, "Channels"), ...a.workspace.channels.map(x => h("div", { class: "it" }, x)),
         h("div", { class: "sec" }, "Direct messages"), ...a.workspace.dms.map(x => h("div", { class: "it" + (x === a.who ? " on" : "") }, h("span", { class: "dot" }), P[x].name)));
       const chat = h("div", { class: "ws-chat" },
-        h("div", { class: "ws-ch" }, h("div", { class: "avatar", style: `background:${p.color}` }, p.initials), h("div", {}, h("b", {}, p.name), h("div", { class: "small muted" }, `${p.role} · Coworker · 🟢 online`))),
+        h("div", { class: "ws-ch" }, h("div", { class: "avatar", style: `background:${p.color}` }, p.initials), h("div", {}, h("b", {}, p.name), h("div", { class: "small muted" }, `${p.role} · Coworker · online`))),
         msgs, typing, h("div", { class: "comp" }, ta, send), hintBtn, hintBox);
-      const mission = h("div", { class: "ws-mission" }, h("h4", {}, "🎯 Communicative mission"), missionBox, cardEl, counter, fbBtn, restart,
-        h("p", { class: "engine", style: "margin-top:12px" }, AI.enabled ? "🤖 Sam is an AI character (Claude)." : "🤖 Demo mode: scripted character. In AI mode Sam answers freely."));
+      const mission = h("div", { class: "ws-mission" }, h("h4", {}, "Communicative mission"), missionBox, cardEl, counter, fbBtn, restart,
+        h("p", { class: "engine", style: "margin-top:12px" }, AI.enabled ? "Sam is an AI character (Claude)." : "Demo mode: scripted character. In AI mode Sam answers freely."));
       box.append(h("div", { class: "ws" }, sideEl, chat, mission), fbWrap,
         h("p", { class: "small muted", style: "margin-top:8px" }, "Assessment activity: this chat is evidence of written interaction, not of speaking. Using hints is recorded as “with support”."));
       function bubble(role, text) {
@@ -501,7 +519,7 @@
         a.mission.forEach(m => missionBox.append(h("div", { class: "mi" + (st[m.id] ? " done" : "") }, h("div", { class: "ck" }, st[m.id] ? "✓" : ""), h("span", {}, m.label))));
         counter.textContent = `Messages: ${mine.length} of ${a.maxTurns}` + (hintsUsed ? ` · hints used: ${hintsUsed}` : "");
         fbBtn.disabled = mine.length < 3;
-        if (mine.length && a.mission.every(m => st[m.id]) && !ended) { ended = true; ta.disabled = true; send.disabled = true; typing.textContent = "🎯 Mission complete! Get your feedback →"; }
+        if (mine.length && a.mission.every(m => st[m.id]) && !ended) { ended = true; ta.disabled = true; send.disabled = true; typing.textContent = "Mission complete! Get your feedback →"; }
       }
       function reset() {
         history = [{ role: "bot", text: a.opening }]; demo = Evaluator.SamBot(); ended = false; sending = false; hintsUsed = 0;
@@ -516,7 +534,7 @@
         typing.textContent = ""; bubble("bot", reply); history.push({ role: "bot", text: reply });
         const mine = history.filter(x => x.role === "me").length;
         if (demo.state.ended) ended = true;
-        if (mine >= a.maxTurns && !ended) { ended = true; bubble("bot", "Oh, I have a meeting now. See you later! 👋"); }
+        if (mine >= a.maxTurns && !ended) { ended = true; bubble("bot", "Oh, I have a meeting now. See you later! "); }
         if (ended) { ta.disabled = true; send.disabled = true; typing.textContent = "Conversation finished. Get your feedback →"; }
         sending = false; drawMission(); ta.focus();
       }
@@ -579,7 +597,7 @@
           out.innerHTML = ""; out.append(h("p", { class: "muted" }, "Analyzing…"));
           const res = await AI.evaluateText("speaking", text, a.checklist, { spoken: true, wpm, seconds: secs, prompt: a.prompt, rubric: "speaking" });
           out.innerHTML = ""; out.append(Feedback(res, a.checklist, "Speaking feedback · formative", h("div", { class: "row wrapflex" }, h("span", { class: "pill" }, "Formative · no grade in Unit 1"),
-            secs ? h("span", { class: "pill" }, `⏱ ${secs} s`) : null, h("span", { class: "pill" }, `🗣 ${res.words || 0} words`), wpm ? h("span", { class: "pill" }, `≈ ${wpm} words/min`) : null)));
+            secs ? h("span", { class: "pill" }, `${secs} s`) : null, h("span", { class: "pill" }, `${res.words || 0} words`), wpm ? h("span", { class: "pill" }, `≈ ${wpm} words/min`) : null)));
           save(a, { grade: res.grade, scores: res.scores, text, seconds: secs, wpm, engine: res.engine, formative: true });
         } }), out,
         h("p", { class: "small muted", style: "margin-top:8px" }, "The transcript supports feedback but is not enough to measure pronunciation. Pronunciation needs speech assessment (full version)."));
@@ -626,7 +644,7 @@
       const q = h("div", { class: "q" }); const opts = h("div", { class: "opts" });
       it.options.forEach((o, k) => opts.append(h("button", { class: "opt", onclick: (e) => {
         if (q.dataset.done) return; const ok = k === it.a;
-        if (!ok && it.hint && !q.dataset.hinted) { q.dataset.hinted = 1; e.currentTarget.classList.add("wrong"); q.append(h("div", { class: "why" }, "💡 " + it.hint)); return; }
+        if (!ok && it.hint && !q.dataset.hinted) { q.dataset.hinted = 1; e.currentTarget.classList.add("wrong"); q.append(h("div", { class: "why" }, "" + it.hint)); return; }
         q.dataset.done = 1; answered++; if (ok && !q.dataset.hinted) right++;
         e.currentTarget.classList.add(ok ? "right" : "wrong"); opts.children[it.a].classList.add("right");
         if (it.fb) q.append(h("div", { class: "why" }, it.fb));
@@ -654,7 +672,7 @@
     const f = h("div", { class: "fb" });
     const rub = Evaluator.RUBRICS[res.rubric || "sim"];
     f.append(h("div", { class: "top" },
-      h("div", {}, h("h3", { style: "margin:0" }, title), h("div", { class: "engine" }, res.engine === "ai" ? "🤖 Evaluated by AI (Claude) · suggested, teacher validates" : "⚙️ Demo mode · automatic rule-based feedback · teacher validates")),
+      h("div", {}, h("h3", { style: "margin:0" }, title), h("div", { class: "engine" }, res.engine === "ai" ? "Evaluated by AI (Claude) · suggested, teacher validates" : "Demo mode · automatic rule-based feedback · teacher validates")),
       h("div", { style: "text-align:right" }, h("div", { class: "grade", html: `${(res.grade || 0).toFixed(1)}<small> / 5.0</small>` }), h("div", { class: "small muted" }, "Suggested · not a final grade"))));
     if (extra) f.append(h("div", { style: "margin-top:8px" }, extra));
     const g = h("div", { class: "grid2", style: "margin-top:14px" });
@@ -666,7 +684,7 @@
     f.append(g);
     if (res.strengths && res.strengths.length) f.append(h("h4", { style: "margin-top:16px" }, "Strengths"), ...res.strengths.slice(0, 2).map(s => h("div", { class: "good", html: "✓ " + s })));
     if (res.corrections && res.corrections.length) f.append(h("h4", { style: "margin-top:16px" }, "Instead of… try…"), ...res.corrections.slice(0, 3).map(c => h("div", { class: "corr", html: `<s>${esc(c.original)}</s> → <b>${esc(c.better)}</b>${c.why ? `<div class="small muted">${c.why}</div>` : ""}` })));
-    if (res.tip) f.append(h("div", { class: "corr", style: "border-left-color:var(--olive-500);background:var(--olive-50)", html: "💡 <b style='color:var(--olive)'>Practice recommendation:</b> " + res.tip }));
+    if (res.tip) f.append(h("div", { class: "corr", style: "border-left-color:var(--olive-500);background:var(--olive-50)", html: "<b style='color:var(--olive)'>Practice recommendation:</b> " + res.tip }));
     f.append(h("p", { class: "small muted", style: "margin-top:10px" }, "Scale per dimension: 5 Excellent · 4 Proficient · 3 Developing · 2 Emerging · 1 Beginning · 0 No Evidence (for the task and level)."));
     return f;
   }
@@ -680,9 +698,9 @@
     const el = h("div", { class: "pcbox" },
       h("div", { class: "kind" }, "Project Connection · From Learning to Doing"), h("h3", {}, "Your Professional Introduction"), h("p", {}, pc.text),
       h("div", { class: "grid2" },
-        h("div", {}, h("div", { class: "small muted" }, "Example"), h("div", { class: "pcard" }, h("div", { class: "cov" }), h("div", { class: "pb" }, h("div", { class: "pav" }, initials(ex.name)), h("h3", {}, ex.name), h("div", { class: "hl" }, ex.headline), h("div", { class: "small muted" }, "📍 " + ex.city), h("p", { style: "font-size:14px;margin-top:8px" }, ex.about)))),
+        h("div", {}, h("div", { class: "small muted" }, "Example"), h("div", { class: "pcard" }, h("div", { class: "cov" }), h("div", { class: "pb" }, h("div", { class: "pav" }, initials(ex.name)), h("h3", {}, ex.name), h("div", { class: "hl" }, ex.headline), h("div", { class: "small muted" }, "" + ex.city), h("p", { style: "font-size:14px;margin-top:8px" }, ex.about)))),
         h("div", {}, h("div", { class: "small muted" }, "Practice activity · complete the professional introduction"), ...fields.map(([f, i]) => h("div", { class: "q" }, f + " ", i)), h("div", { class: "small muted" }, "Preview practice"), preview)),
-      h("p", { class: "note small", style: "margin-top:10px" }, "ℹ️ " + pc.note), h("a", { class: "btn sm ghost", href: "project-lab.html" }, "Open Project Lab →"));
+      h("p", { class: "note small", style: "margin-top:10px" }, "ℹ" + pc.note), h("a", { class: "btn sm ghost", href: "project-lab.html" }, "Open Project Lab →"));
     draw(); return el;
   }
 
@@ -694,7 +712,7 @@
   root.append(
     h("div", { class: "uhead" },
       h("div", {}, h("div", { class: "eyebrow" }, `${U.elective} · ${U.unit} · ${U.level} · ${U.interlocutor}`), h("h1", { style: "margin:4px 0" }, U.title), h("div", { class: "muted" }, `${U.subtitle} · ${U.challenge}`)),
-      h("div", { class: "row wrapflex" }, h("span", { class: "pill" }, "⏱ " + fmtMin(U.totalMinutes)), h("a", { class: "pill gold", href: "project-lab.html", style: "text-decoration:none" }, "🧭 Project Lab"))),
+      h("div", { class: "row wrapflex" }, h("span", { class: "pill" }, "" + fmtMin(U.totalMinutes)), h("a", { class: "pill gold", href: "project-lab.html", style: "text-decoration:none" }, "Project Lab"))),
     h("div", { class: "player" }, side, main));
   root.after(UI.footer());
   const m = location.hash.match(/#B0(\d)/); cur = m ? Math.min(U.blocks.length - 1, +m[1] - 1) : 0; curBlock = U.blocks[cur];

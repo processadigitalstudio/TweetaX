@@ -259,7 +259,7 @@ window.UNIT = {
         lo: ["LO1", "LO2", "LO3"], skill: "Written interaction", target: "Introductions; questions; introducing others", category: "assessment", mode: "assessment", tier: "core", group: "sim",
         bot: "e1u1-sam", who: "sam", maxTurns: 10, rubric: "sim",
         workspace: { name: "Solara Logistics", channels: ["#general", "#operations", "#coffee-break"], dms: ["sam", "maya", "daniel"] },
-        opening: "Hi! Welcome to Solara. Are you new here? ☕",
+        opening: "Hi! Welcome to Solara. Are you new here? ",
         mission: [
           { id: "greet", label: "Greet Sam appropriately", lo: "LO1" },
           { id: "name", label: "Introduce yourself", lo: "LO1" },
