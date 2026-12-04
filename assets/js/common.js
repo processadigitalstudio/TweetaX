@@ -44,13 +44,13 @@
   const norm = t => String(t).replace(/\s+/g, " ").trim();
   function ahash(s) { let h1 = 0x811c9dc5, h2 = 0x1b873593; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 ^= c; h1 = Math.imul(h1, 16777619) >>> 0; h2 = Math.imul(h2 ^ c, 2246822507) >>> 0; } return h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0"); }
   let AUDIO = null, curAudio = null;
-  const audioReady = fetch("assets/audio-ready.json").then(r => r.ok ? r.json() : []).then(l => { AUDIO = new Set(l); }).catch(() => { AUDIO = new Set(); });
+  const audioReady = fetch("assets/audio-ready.json", { cache: "no-store" }).then(r => r.ok ? r.json() : []).then(l => { AUDIO = new Set(l); }).catch(() => { AUDIO = new Set(); });
   function playFile(id) {
     return new Promise(res => {
       const a = new Audio(`assets/audio/${id}.mp3`); curAudio = a; let done = false;
       const fin = ok => { if (!done) { done = true; res(ok); } };
-      a.onended = () => fin(true); a.onerror = () => fin(false);
-      a.play().catch(() => fin(false));
+      a.preload = "auto"; a.onended = () => fin(true); a.onerror = () => fin(false);
+      a.play().catch(() => setTimeout(() => { if (!done) a.play().catch(() => fin(false)); }, 200));
     });
   }
   async function speak(text, person) {
