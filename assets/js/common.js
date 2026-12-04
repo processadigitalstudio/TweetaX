@@ -40,7 +40,26 @@
     const idx = person && person.voiceIdx ? person.voiceIdx % list.length : 0;
     return list[idx];
   }
-  function speak(text, person) {
+  /* Audios grabados (ElevenLabs): assets/audio/<rol>/<hash>.mp3. Si el archivo no existe, se usa la voz del navegador. */
+  const norm = t => String(t).replace(/\s+/g, " ").trim();
+  function ahash(s) { let h1 = 0x811c9dc5, h2 = 0x1b873593; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 ^= c; h1 = Math.imul(h1, 16777619) >>> 0; h2 = Math.imul(h2 ^ c, 2246822507) >>> 0; } return h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0"); }
+  let AUDIO = null, curAudio = null;
+  const audioReady = fetch("assets/audio-ready.json").then(r => r.ok ? r.json() : []).then(l => { AUDIO = new Set(l); }).catch(() => { AUDIO = new Set(); });
+  function playFile(id) {
+    return new Promise(res => {
+      const a = new Audio(`assets/audio/${id}.mp3`); curAudio = a; let done = false;
+      const fin = ok => { if (!done) { done = true; res(ok); } };
+      a.onended = () => fin(true); a.onerror = () => fin(false);
+      a.play().catch(() => fin(false));
+    });
+  }
+  async function speak(text, person) {
+    await audioReady;
+    const role = (person && person.key) || "teacher"; const t = norm(text); const id = role + "/" + ahash(role + "|" + t);
+    if (AUDIO && AUDIO.has(id) && await playFile(id)) return;
+    return speakTTS(text, person);
+  }
+  function speakTTS(text, person) {
     return new Promise(res => {
       if (!("speechSynthesis" in window)) return setTimeout(res, Math.min(9000, 300 + text.length * 55));
       speechSynthesis.cancel();
@@ -53,7 +72,7 @@
       speechSynthesis.speak(u);
     });
   }
-  function stopSpeak() { if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+  function stopSpeak() { if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; } if ("speechSynthesis" in window) speechSynthesis.cancel(); }
 
   function toast(msg) {
     const t = h("div", { class: "toast" }, msg); document.body.append(t); setTimeout(() => t.remove(), 2600);
