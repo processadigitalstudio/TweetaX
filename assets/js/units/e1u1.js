@@ -38,7 +38,7 @@ window.UNIT = {
     sam:     { name: "Sam Ortiz",     role: "Operations Coordinator", dept: "Operations",      color: "#3F6E8C", initials: "SO", pitch: 0.85, rate: 0.88 },
     daniel:  { name: "Daniel Brooks", role: "Marketing Analyst",      dept: "Marketing",       color: "#7A5A9E", initials: "DB", pitch: 0.95, rate: 0.9 },
     lucia:   { name: "Lucía Pérez",   role: "Sales Representative",   dept: "Sales",           color: "#C0504D", initials: "LP", pitch: 1.25, rate: 0.88 },
-    ana:     { name: "Ana Torres",    role: "Accountant",             dept: "Finance",         color: "#4E8A5B", initials: "AT", pitch: 1.05, rate: 0.86 },
+    ana:     { name: "Ana Walker",    role: "Accountant",             dept: "Finance",         color: "#4E8A5B", initials: "AW", pitch: 1.05, rate: 0.86 },
     newemp:  { name: "New employee",  role: "You",                    dept: "Operations",      color: "#7C9550", initials: "YOU", pitch: 1.1, rate: 0.9 },
     narrator:{ name: "Narrator",      role: "",                       dept: "",                color: "#3B4A2A", initials: "TX", pitch: 1, rate: 0.9 }
   },
@@ -106,7 +106,7 @@ window.UNIT = {
           { id: "I01", q: "Why is Maya writing?", options: ["To welcome a new employee.", "To sell a product.", "To organize a meeting.", "To contact a customer."], a: 0, fb: "“Welcome to Solara Logistics. We are happy to have you on our team.”" },
           { id: "I02", q: "Which department are you in?", options: ["Marketing", "Finance", "Operations", "Sales"], a: 2, fb: "“You are in the Operations department.”" },
           { id: "I03", q: "What is Lucía's job?", options: ["Accountant", "Sales representative", "Manager", "Marketing manager"], a: 1, fb: "“Lucía Pérez is a sales representative.”" },
-          { id: "I04", q: "Which department is Ana in?", options: ["Sales", "Operations", "Marketing", "Finance"], a: 3, fb: "“Ana Torres is an accountant. She is in Finance.”" },
+          { id: "I04", q: "Which department is Ana in?", options: ["Sales", "Operations", "Marketing", "Finance"], a: 3, fb: "“Ana Walker is an accountant. She is in Finance.”" },
           { id: "I05", q: "What do you need to do before Friday?", options: ["Call a customer.", "Write a report.", "Introduce yourself in the team chat.", "Organize a meeting."], a: 2, fb: "“Please introduce yourself in the team chat before Friday.”" }
         ] },
       { id: "A04", type: "directory", title: "Team directory", minutes: 3,
@@ -114,14 +114,14 @@ window.UNIT = {
         jobs: ["operations coordinator", "marketing analyst", "sales representative", "accountant"],
         depts: ["Operations", "Marketing", "Sales", "Finance"],
         rows: [ { name: "Sam Ortiz", job: "operations coordinator", dept: "Operations" }, { name: "Daniel Brooks", job: "marketing analyst", dept: "Marketing" },
-                { name: "Lucía Pérez", job: "sales representative", dept: "Sales" }, { name: "Ana Torres", job: "accountant", dept: "Finance" } ] },
+                { name: "Lucía Pérez", job: "sales representative", dept: "Sales" }, { name: "Ana Walker", job: "accountant", dept: "Finance" } ] },
       { id: "A05", type: "voicenotes", title: "Voice notes", minutes: 4,
         lo: ["LO4"], skill: "Listening", target: "Workplace introductions", category: "learning", mode: "learning", tier: "core", group: null,
         gist: { id: "I01", q: "What are the three people doing?", options: ["Selling products.", "Introducing themselves.", "Asking for help.", "Discussing a problem."], a: 1, fb: "They say their names and give information about themselves." },
         notes: [
           { who: "sam", text: "Hi! I'm Sam Ortiz. Welcome to Operations! My desk is next to your desk. See you at the coffee break!" },
           { who: "lucia", text: "Hello! My name is Lucía Pérez. I'm from Medellín, but I live in Cartagena. Nice to meet you!" },
-          { who: "ana", text: "Hi! This is Ana Torres. My office is on the third floor. See you later!" }
+          { who: "ana", text: "Hi! This is Ana Walker. My office is on the third floor. See you later!" }
         ] },
       { id: "A06", type: "listencheck", title: "Listening check", minutes: 6,
         lo: ["LO4"], skill: "Listening", target: "Specific information", category: "assessment", mode: "assessment", tier: "core", group: "listening",
@@ -299,7 +299,7 @@ window.UNIT = {
         card: { name: "Daniel Brooks", job: "marketing analyst", dept: "Marketing", from: "Toronto, Canada", who: "daniel" },
         frames: [ { pre: "This is", post: ".", a: ["daniel brooks", "daniel"] }, { pre: "He's a", post: ".", a: ["marketing analyst", "analyst"] }, { pre: "He's from", post: ".", a: ["toronto, canada", "toronto", "canada", "toronto canada"] } ],
         model: "This is Daniel Brooks. He's a marketing analyst. He's from Toronto, Canada.",
-        oral: { card: { name: "Ana Torres", job: "accountant", dept: "Finance", who: "ana" }, seconds: 25,
+        oral: { card: { name: "Ana Walker", job: "accountant", dept: "Finance", who: "ana" }, seconds: 25,
           checks: [ { id: "this", label: "This is…", re: "\\bthis is\\b" }, { id: "name", label: "Ana", re: "\\bana\\b" }, { id: "job", label: "accountant", re: "accountant" }, { id: "dept", label: "Finance", re: "finance" }, { id: "pron", label: "she's / she is", re: "\\bshe('s| is)\\b" } ] } }
     ] },
 

@@ -195,7 +195,7 @@
         h("div", {}, h("div", { class: "small muted" }, h("b", {}, "From: "), "Maya Chen   ", h("b", {}, "To: "), "You"), h("div", { class: "subj" }, "Subject: Welcome to Solara Logistics!"))),
       h("div", { class: "mb" }, ...[
         "Hi!", "Welcome to Solara Logistics. We are happy to have you on our team. You are in the <b>Operations</b> department.",
-        "Here is your new team:<br>• <b>Sam Ortiz</b> is the operations coordinator.<br>• <b>Daniel Brooks</b> is a marketing analyst.<br>• <b>Lucía Pérez</b> is a sales representative.<br>• <b>Ana Torres</b> is an accountant. She is in Finance.",
+        "Here is your new team:<br>• <b>Sam Ortiz</b> is the operations coordinator.<br>• <b>Daniel Brooks</b> is a marketing analyst.<br>• <b>Lucía Pérez</b> is a sales representative.<br>• <b>Ana Walker</b> is an accountant. She is in Finance.",
         "Please introduce yourself in the team chat <b>before Friday</b>.", "Best regards,<br>Maya Chen | HR Manager"
       ].map(x => h("p", { html: x }))));
   }
@@ -693,7 +693,7 @@
       a.oral.checks.forEach(c => { const p = h("button", { class: "pill selfck", onclick: () => { st[c.id] = !st[c.id]; p.classList.toggle("ok", !!st[c.id]); p.textContent = (st[c.id] ? "✓ " : "○ ") + c.label; const prev = get(k) || {}; save(a, { oral: Object.values(st).filter(Boolean).length / a.oral.checks.length, oralSelf: true, written: prev.written }); } }, "○ " + c.label); self.append(p); });
       box.append(Recorder({ seconds: a.oral.seconds, onDone: () => { const prev = get(k) || {}; save(a, { recorded: true, written: prev.written, oral: prev.oral }); } }),
         h("p", { class: "small muted" }, "Listen to your recording. Tick what you said:"), self,
-        h("p", { class: "small", style: "margin-top:8px" }, h("b", {}, "Model: "), "This is Ana Torres. She's an accountant. She's in Finance."));
+        h("p", { class: "small", style: "margin-top:8px" }, h("b", {}, "Model: "), "This is Ana Walker. She's an accountant. She's in Finance."));
     },
 
     simulation(a, box) {
