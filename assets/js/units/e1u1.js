@@ -53,6 +53,13 @@ window.UNIT = {
         items: ["Good morning!", "Nice to meet you.", "I'm a student.", "I work in Marketing.", "Where are you from?", "Welcome to the team!"] },
       { id: "A02", type: "video", title: "Unit Kickoff · First day at Solara Logistics", minutes: 4,
         lo: ["LO1", "LO2"], skill: "Listening", target: "Introductions in context", category: "learning", mode: "learning", tier: "core", group: null,
+        src: "assets/video/kickoff.mp4", poster: "assets/video/kickoff-poster.jpg",
+        subs: [["en", "English", "assets/video/kickoff.en.vtt"], ["es", "Español", "assets/video/kickoff.es.vtt"]],
+        transcript: [
+          ["Maya Chen", "Good morning! I'm Maya Chen. I'm the HR manager at Solara Logistics, a shipping company in Cartagena. Welcome to the team! This is your first day. You are in the Operations department. Your coworkers are Sam Ortiz and Daniel Brooks. Sam is the operations coordinator. He's from Barranquilla. Daniel is a marketing analyst. He's from Toronto, Canada. We're happy to have you here!"],
+          ["Sam Ortiz", "Hi! I'm Sam Ortiz. I'm the operations coordinator at Solara Logistics. I'm from Barranquilla. Nice to meet you!"],
+          ["Daniel Brooks", "Hello! I'm Daniel Brooks. I'm a marketing analyst at Solara Logistics. I'm from Toronto, Canada. Welcome to the team!"],
+          ["Maya Chen", "Now it's your turn. Can you introduce yourself to your new team?"]],
         scenes: [
           { bg: "reception", who: "narrator", text: "It's your first day at Solara Logistics, a shipping company in Cartagena." },
           { bg: "reception", who: "maya", text: "Good morning! I'm Maya Chen. I'm the HR manager. Welcome to the team!" },

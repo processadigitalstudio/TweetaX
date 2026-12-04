@@ -282,6 +282,32 @@
     return el;
   }
 
+
+  /* Video real (MP4) con subtítulos en inglés o español: el estudiante elige cuál ver */
+  function realVideo(a, box) {
+    const vid = h("video", { class: "kvid", controls: true, playsinline: true, preload: "metadata", poster: a.poster || "", controlsList: "nodownload noplaybackrate", disablePictureInPicture: true, oncontextmenu: e => e.preventDefault() });
+    vid.src = a.src;
+    a.subs.forEach(([code, label, src]) => vid.append(h("track", { kind: "subtitles", srclang: code, label, src })));
+    const pick = Store.get(`units.${U.id}.subs`, "en");
+    const opts = [["en", "English"], ["es", "Español"], ["off", "No subtitles"]];
+    const apply = v => {
+      [...vid.textTracks].forEach(t => { t.mode = t.language === v ? "showing" : "disabled"; });
+      row.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+      Store.set(`units.${U.id}.subs`, v);
+    };
+    const row = h("div", { class: "subpick", role: "group", "aria-label": "Subtitles" }, h("b", {}, "Subtitles:"),
+      ...opts.map(([v, l]) => h("button", { class: "chipbtn", "data-v": v, type: "button", onclick: () => apply(v) }, l)));
+    const trBox = h("div", { class: "transcript hide", style: "margin-top:10px" }, ...a.transcript.map(([w, t]) => h("div", { html: `<b>${esc(w)}:</b> ${esc(t)}` })));
+    const trB = h("button", { class: "btn sm ghost", type: "button", style: "margin-top:10px", onclick: () => { trBox.classList.toggle("hide"); save(a, { transcript: true }); } }, "Show transcript");
+    let marked = false;
+    const mark = () => { if (!marked) { marked = true; save(a, { watched: true }); } };
+    vid.addEventListener("timeupdate", () => { if (vid.duration && vid.currentTime / vid.duration > 0.9) mark(); });
+    vid.addEventListener("ended", mark);
+    box.append(h("div", { class: "kwrap" }, vid), row, trB, trBox);
+    vid.addEventListener("loadedmetadata", () => apply(pick), { once: true });
+    setTimeout(() => apply(pick), 300);
+  }
+
   /* ── componentes ── */
   const KWICON = {
     manager: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/><path d="M12 1.5l.9 1.9 2 .2-1.5 1.4.4 2L12 6l-1.8 1 .4-2-1.5-1.4 2-.2z" transform="translate(0 -1) scale(.9) translate(1.3 0)"/>',
@@ -303,6 +329,7 @@
     },
 
     video(a, box) {
+      if (a.src) return realVideo(a, box);
       /* Reproductor: en producción usa el MP4 y los subtítulos .vtt del activo; aquí, escena animada con voces del navegador */
       const chars = [...new Set(a.scenes.map(s => s.who))].filter(w => w !== "narrator");
       const scene = h("div", { class: "scene " + a.scenes[0].bg });
