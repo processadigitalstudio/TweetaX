@@ -2,516 +2,667 @@
  {
   "id": "teacher/a83e5d6e575c47dc",
   "role": "teacher",
-  "text": "manager. Maya is the HR manager."
+  "text": "manager. Maya is the HR manager.",
+  "kind": "wordex",
+  "w": "manager",
+  "ex": "Maya is the HR manager."
  },
  {
   "id": "teacher/58b3a790210c34e6",
   "role": "teacher",
-  "text": "accountant. Ana is an accountant."
+  "text": "accountant. Ana is an accountant.",
+  "kind": "wordex",
+  "w": "accountant",
+  "ex": "Ana is an accountant."
  },
  {
   "id": "teacher/2a17f7ecf647d42a",
   "role": "teacher",
-  "text": "sales representative. Lucía is a sales representative."
+  "text": "sales representative. Lucía is a sales representative.",
+  "kind": "wordex",
+  "w": "sales representative",
+  "ex": "Lucía is a sales representative."
  },
  {
   "id": "teacher/7db4670f561f66f9",
   "role": "teacher",
-  "text": "Operations. You are in Operations."
+  "text": "Operations. You are in Operations.",
+  "kind": "wordex",
+  "w": "Operations",
+  "ex": "You are in Operations."
  },
  {
   "id": "teacher/78afde7bf062e6e5",
   "role": "teacher",
-  "text": "Marketing. Daniel is in Marketing."
+  "text": "Marketing. Daniel is in Marketing.",
+  "kind": "wordex",
+  "w": "Marketing",
+  "ex": "Daniel is in Marketing."
  },
  {
   "id": "teacher/35e986fe87d020dc",
   "role": "teacher",
-  "text": "Finance. Ana is in Finance."
+  "text": "Finance. Ana is in Finance.",
+  "kind": "wordex",
+  "w": "Finance",
+  "ex": "Ana is in Finance."
  },
  {
   "id": "sam/085b3ced580c5387",
   "role": "sam",
-  "text": "Hi! I'm Sam Ortiz. Welcome to Operations! My desk is next to your desk. See you at the coffee break!"
+  "text": "Hi! I'm Sam Ortiz. Welcome to Operations! My desk is next to your desk. See you at the coffee break!",
+  "kind": "sentence"
  },
  {
   "id": "lucia/9f088ae805298c82",
   "role": "lucia",
-  "text": "Hello! My name is Lucía Pérez. I'm from Medellín, but I live in Cartagena. Nice to meet you!"
+  "text": "Hello! My name is Lucía Pérez. I'm from Medellín, but I live in Cartagena. Nice to meet you!",
+  "kind": "sentence"
  },
  {
   "id": "ana/310de17461f83a3a",
   "role": "ana",
-  "text": "Hi! This is Ana Torres. My office is on the third floor. See you later!"
+  "text": "Hi! This is Ana Torres. My office is on the third floor. See you later!",
+  "kind": "sentence"
  },
  {
   "id": "teacher/ec6b225962935693",
   "role": "teacher",
-  "text": "I'm Sam."
+  "text": "I'm Sam.",
+  "kind": "sentence"
  },
  {
   "id": "teacher/b50a7bea98c4c4c0",
   "role": "teacher",
-  "text": "She's an accountant."
+  "text": "She's an accountant.",
+  "kind": "sentence"
  },
  {
   "id": "teacher/4882f0bea9e3896c",
   "role": "teacher",
-  "text": "We're in Sales."
+  "text": "We're in Sales.",
+  "kind": "sentence"
  },
  {
   "id": "teacher/e822652c663fde26",
   "role": "teacher",
-  "text": "You're new here."
+  "text": "You're new here.",
+  "kind": "sentence"
  },
  {
   "id": "teacher/8e882d4f71fe51bd",
   "role": "teacher",
-  "text": "manager. I'm a manager."
+  "text": "manager. I'm a manager.",
+  "kind": "wordex",
+  "w": "manager",
+  "ex": "I'm a manager."
  },
  {
   "id": "teacher/8f5bdcf91da41437",
   "role": "teacher",
-  "text": "coordinator. I'm a coordinator."
+  "text": "coordinator. I'm a coordinator.",
+  "kind": "wordex",
+  "w": "coordinator",
+  "ex": "I'm a coordinator."
  },
  {
   "id": "teacher/5fa61fba20dab898",
   "role": "teacher",
-  "text": "analyst. She's an analyst."
+  "text": "analyst. She's an analyst.",
+  "kind": "wordex",
+  "w": "analyst",
+  "ex": "She's an analyst."
  },
  {
   "id": "teacher/c9ad382d0bed8573",
   "role": "teacher",
-  "text": "accountant. He's an accountant."
+  "text": "accountant. He's an accountant.",
+  "kind": "wordex",
+  "w": "accountant",
+  "ex": "He's an accountant."
  },
  {
   "id": "teacher/7fe3eac54587d23b",
   "role": "teacher",
-  "text": "sales representative. I'm a sales representative."
+  "text": "sales representative. I'm a sales representative.",
+  "kind": "wordex",
+  "w": "sales representative",
+  "ex": "I'm a sales representative."
  },
  {
   "id": "teacher/264639a151b6a67f",
   "role": "teacher",
-  "text": "intern. I'm an intern."
+  "text": "intern. I'm an intern.",
+  "kind": "wordex",
+  "w": "intern",
+  "ex": "I'm an intern."
  },
  {
   "id": "teacher/725da9033aea9295",
   "role": "teacher",
-  "text": "Human Resources . I'm in Human Resources."
+  "text": "Human Resources . I'm in Human Resources.",
+  "kind": "wordex",
+  "w": "Human Resources",
+  "ex": "I'm in Human Resources."
  },
  {
   "id": "teacher/a87bf01e078b3d3c",
   "role": "teacher",
-  "text": "Marketing. She's in Marketing."
+  "text": "Marketing. She's in Marketing.",
+  "kind": "wordex",
+  "w": "Marketing",
+  "ex": "She's in Marketing."
  },
  {
   "id": "teacher/85298a35fe2ebffb",
   "role": "teacher",
-  "text": "Sales. He's in Sales."
+  "text": "Sales. He's in Sales.",
+  "kind": "wordex",
+  "w": "Sales",
+  "ex": "He's in Sales."
  },
  {
   "id": "teacher/34490712f2249f98",
   "role": "teacher",
-  "text": "Finance. We're in Finance."
+  "text": "Finance. We're in Finance.",
+  "kind": "wordex",
+  "w": "Finance",
+  "ex": "We're in Finance."
  },
  {
   "id": "teacher/f0bba3497c69a13f",
   "role": "teacher",
-  "text": "Operations. I'm in Operations."
+  "text": "Operations. I'm in Operations.",
+  "kind": "wordex",
+  "w": "Operations",
+  "ex": "I'm in Operations."
  },
  {
   "id": "teacher/e70fa216a8630a44",
   "role": "teacher",
-  "text": "assistant. She's an assistant."
+  "text": "assistant. She's an assistant.",
+  "kind": "wordex",
+  "w": "assistant",
+  "ex": "She's an assistant."
  },
  {
   "id": "teacher/9ba40099a332a19f",
   "role": "teacher",
-  "text": "engineer. He's an engineer."
+  "text": "engineer. He's an engineer.",
+  "kind": "wordex",
+  "w": "engineer",
+  "ex": "He's an engineer."
  },
  {
   "id": "teacher/c45ee6a8420e66c6",
   "role": "teacher",
-  "text": "Information Technology . I'm in IT."
+  "text": "Information Technology . I'm in IT.",
+  "kind": "wordex",
+  "w": "Information Technology",
+  "ex": "I'm in IT."
  },
  {
   "id": "teacher/6179f582ef0591b8",
   "role": "teacher",
-  "text": "Customer Service. She's in Customer Service."
+  "text": "Customer Service. She's in Customer Service.",
+  "kind": "wordex",
+  "w": "Customer Service",
+  "ex": "She's in Customer Service."
  },
  {
   "id": "teacher/f8a771ff4516fd91",
   "role": "teacher",
-  "text": "department. Which department are you in?"
+  "text": "department. Which department are you in?",
+  "kind": "wordex",
+  "w": "department",
+  "ex": "Which department are you in?"
  },
  {
   "id": "teacher/71e76eec8594374e",
   "role": "teacher",
-  "text": "coworker. He's my coworker."
+  "text": "coworker. He's my coworker.",
+  "kind": "wordex",
+  "w": "coworker",
+  "ex": "He's my coworker."
  },
  {
   "id": "teacher/f66d7106aaeb8978",
   "role": "teacher",
-  "text": "team. Welcome to the team!"
+  "text": "team. Welcome to the team!",
+  "kind": "wordex",
+  "w": "team",
+  "ex": "Welcome to the team!"
  },
  {
   "id": "teacher/b57921c524428b67",
   "role": "teacher",
-  "text": "Good morning!"
+  "text": "Good morning!",
+  "kind": "sentence"
  },
  {
   "id": "teacher/a301e2148b86f26e",
   "role": "teacher",
-  "text": "Hi, everyone!"
+  "text": "Hi, everyone!",
+  "kind": "sentence"
  },
  {
   "id": "teacher/b914a8d413774692",
   "role": "teacher",
-  "text": "Hi, I'm Daniel."
+  "text": "Hi, I'm Daniel.",
+  "kind": "sentence"
  },
  {
   "id": "teacher/7ebc217ac151478c",
   "role": "teacher",
-  "text": "My name is Maya."
+  "text": "My name is Maya.",
+  "kind": "sentence"
  },
  {
   "id": "teacher/12433cb42b90d37a",
   "role": "teacher",
-  "text": "This is my coworker, Sam."
+  "text": "This is my coworker, Sam.",
+  "kind": "sentence"
  },
  {
   "id": "teacher/b29a890a9239d388",
   "role": "teacher",
-  "text": "What's your name?"
+  "text": "What's your name?",
+  "kind": "sentence"
  },
  {
   "id": "teacher/69516c4fec3fd175",
   "role": "teacher",
-  "text": "What do you do?"
+  "text": "What do you do?",
+  "kind": "sentence"
  },
  {
   "id": "teacher/223487070543e755",
   "role": "teacher",
-  "text": "Which department are you in?"
+  "text": "Which department are you in?",
+  "kind": "sentence"
  },
  {
   "id": "teacher/697929c28b80d3a4",
   "role": "teacher",
-  "text": "Where are you from?"
+  "text": "Where are you from?",
+  "kind": "sentence"
  },
  {
   "id": "teacher/662df3c52ff0514f",
   "role": "teacher",
-  "text": "Nice to meet you, too."
+  "text": "Nice to meet you, too.",
+  "kind": "sentence"
  },
  {
   "id": "teacher/9359ea019c075ed7",
   "role": "teacher",
-  "text": "Welcome to the team!"
+  "text": "Welcome to the team!",
+  "kind": "sentence"
  },
  {
   "id": "teacher/a19e937eec276048",
   "role": "teacher",
-  "text": "See you later!"
+  "text": "See you later!",
+  "kind": "sentence"
  },
  {
   "id": "sam/4cd4211602777ecc",
   "role": "sam",
-  "text": "Hi! Are you new here?"
+  "text": "Hi! Are you new here?",
+  "kind": "sentence"
  },
  {
   "id": "newemp/735585f2e62974a4",
   "role": "newemp",
-  "text": "Yes, I am. My name is Alex."
+  "text": "Yes, I am. My name is Alex.",
+  "kind": "sentence"
  },
  {
   "id": "sam/bd6cb49cdd228962",
   "role": "sam",
-  "text": "Nice to meet you, Alex. Which department are you in?"
+  "text": "Nice to meet you, Alex. Which department are you in?",
+  "kind": "sentence"
  },
  {
   "id": "newemp/31eaff14d8aa33ba",
   "role": "newemp",
-  "text": "I'm in Marketing. What about you?"
+  "text": "I'm in Marketing. What about you?",
+  "kind": "sentence"
  },
  {
   "id": "sam/b3e74418dcfb5a46",
   "role": "sam",
-  "text": "I'm in Operations. Welcome to the team!"
+  "text": "I'm in Operations. Welcome to the team!",
+  "kind": "sentence"
  },
  {
   "id": "newemp/188257cf21b67571",
   "role": "newemp",
-  "text": "Thank you! See you later."
+  "text": "Thank you! See you later.",
+  "kind": "sentence"
  },
  {
   "id": "teacher/b0b7d25a3f123228",
   "role": "teacher",
-  "text": "I'm"
+  "text": "I'm",
+  "kind": "word"
  },
  {
   "id": "teacher/8f9345ce9ab2d268",
   "role": "teacher",
-  "text": "you're"
+  "text": "you're",
+  "kind": "word"
  },
  {
   "id": "teacher/334816eeac03ee6c",
   "role": "teacher",
-  "text": "he's"
+  "text": "he's",
+  "kind": "word"
  },
  {
   "id": "teacher/5409c1610d4d2507",
   "role": "teacher",
-  "text": "she's"
+  "text": "she's",
+  "kind": "word"
  },
  {
   "id": "teacher/0f16418df433f7eb",
   "role": "teacher",
-  "text": "we're"
+  "text": "we're",
+  "kind": "word"
  },
  {
   "id": "teacher/60fd538b291108b5",
   "role": "teacher",
-  "text": "they're"
+  "text": "they're",
+  "kind": "word"
  },
  {
   "id": "teacher/6429514ad8410af8",
   "role": "teacher",
-  "text": "manager"
+  "text": "manager",
+  "kind": "word"
  },
  {
   "id": "teacher/94bc7a97a5a64fb1",
   "role": "teacher",
-  "text": "accountant"
+  "text": "accountant",
+  "kind": "word"
  },
  {
   "id": "teacher/684d32fb3b2247bd",
   "role": "teacher",
-  "text": "analyst"
+  "text": "analyst",
+  "kind": "word"
  },
  {
   "id": "teacher/025dd627a56affe9",
   "role": "teacher",
-  "text": "intern"
+  "text": "intern",
+  "kind": "word"
  },
  {
   "id": "teacher/83d24ec72a73565d",
   "role": "teacher",
-  "text": "coordinator"
+  "text": "coordinator",
+  "kind": "word"
  },
  {
   "id": "teacher/ccca950b55275eb1",
   "role": "teacher",
-  "text": "I'm an intern."
+  "text": "I'm an intern.",
+  "kind": "sentence"
  },
  {
   "id": "teacher/df02116e7c4da694",
   "role": "teacher",
-  "text": "We're in Marketing."
+  "text": "We're in Marketing.",
+  "kind": "sentence"
  },
  {
   "id": "teacher/b5615aa57b245df3",
   "role": "teacher",
-  "text": "Nice to meet you."
+  "text": "Nice to meet you.",
+  "kind": "sentence"
  },
  {
   "id": "sam/d44256b025d8564a",
   "role": "sam",
-  "text": "Nice to meet you, Alex."
+  "text": "Nice to meet you, Alex.",
+  "kind": "sentence"
  },
  {
   "id": "newemp/1107e131ece54ad7",
   "role": "newemp",
-  "text": "Nice to meet you, too."
+  "text": "Nice to meet you, too.",
+  "kind": "sentence"
  },
  {
   "id": "sam/66ae1a2c6196c3f6",
   "role": "sam",
-  "text": "Which department are you in?"
+  "text": "Which department are you in?",
+  "kind": "sentence"
  },
  {
   "id": "newemp/74bac1318feb63e3",
   "role": "newemp",
-  "text": "I'm in Marketing."
+  "text": "I'm in Marketing.",
+  "kind": "sentence"
  },
  {
   "id": "sam/7fce4a0273de418c",
   "role": "sam",
-  "text": "Welcome to the team!"
+  "text": "Welcome to the team!",
+  "kind": "sentence"
  },
  {
   "id": "newemp/fe85f5f953fd4d6f",
   "role": "newemp",
-  "text": "Thank you!"
+  "text": "Thank you!",
+  "kind": "sentence"
  },
  {
   "id": "teacher/92e013e26411942c",
   "role": "teacher",
-  "text": "Hello! My name is Paula Mejía. I'm a student. I'm from Cali, Colombia. Nice to meet you!"
+  "text": "Hello! My name is Paula Mejía. I'm a student. I'm from Cali, Colombia. Nice to meet you!",
+  "kind": "sentence"
  },
  {
   "id": "teacher/cf53e639e193caab",
   "role": "teacher",
-  "text": "assistant"
+  "text": "assistant",
+  "kind": "word"
  },
  {
   "id": "teacher/e0ea8b12f2ef4650",
   "role": "teacher",
-  "text": "company"
+  "text": "company",
+  "kind": "word"
  },
  {
   "id": "teacher/a877d8271d42ce69",
   "role": "teacher",
-  "text": "coworker"
+  "text": "coworker",
+  "kind": "word"
  },
  {
   "id": "teacher/3397b8fcba995d92",
   "role": "teacher",
-  "text": "Customer Service"
+  "text": "Customer Service",
+  "kind": "sentence"
  },
  {
   "id": "teacher/4e5ec2856fd90f63",
   "role": "teacher",
-  "text": "department"
+  "text": "department",
+  "kind": "word"
  },
  {
   "id": "teacher/c1507cbec54b4f04",
   "role": "teacher",
-  "text": "desk"
+  "text": "desk",
+  "kind": "word"
  },
  {
   "id": "teacher/66914d49dca03c4b",
   "role": "teacher",
-  "text": "email"
+  "text": "email",
+  "kind": "word"
  },
  {
   "id": "teacher/0882f5c68b8dada4",
   "role": "teacher",
-  "text": "engineer"
+  "text": "engineer",
+  "kind": "word"
  },
  {
   "id": "teacher/53fe0887951f5a21",
   "role": "teacher",
-  "text": "Finance"
+  "text": "Finance",
+  "kind": "word"
  },
  {
   "id": "teacher/c43cd13591b4cedb",
   "role": "teacher",
-  "text": "Human Resources"
+  "text": "Human Resources",
+  "kind": "sentence"
  },
  {
   "id": "teacher/34b8c567be0b94b1",
   "role": "teacher",
-  "text": "Information Technology"
+  "text": "Information Technology",
+  "kind": "sentence"
  },
  {
   "id": "teacher/71994610f2b04792",
   "role": "teacher",
-  "text": "introduce"
+  "text": "introduce",
+  "kind": "word"
  },
  {
   "id": "teacher/7fb4afa99089aec3",
   "role": "teacher",
-  "text": "Marketing"
+  "text": "Marketing",
+  "kind": "word"
  },
  {
   "id": "teacher/80c45bcf7708960d",
   "role": "teacher",
-  "text": "office"
+  "text": "office",
+  "kind": "word"
  },
  {
   "id": "teacher/bff1e6f109a7a133",
   "role": "teacher",
-  "text": "Operations"
+  "text": "Operations",
+  "kind": "word"
  },
  {
   "id": "teacher/4f80234930756743",
   "role": "teacher",
-  "text": "Sales"
+  "text": "Sales",
+  "kind": "word"
  },
  {
   "id": "teacher/a7e3c03e1cf18768",
   "role": "teacher",
-  "text": "sales representative"
+  "text": "sales representative",
+  "kind": "sentence"
  },
  {
   "id": "teacher/fd422b62ea1ad370",
   "role": "teacher",
-  "text": "team"
+  "text": "team",
+  "kind": "word"
  },
  {
   "id": "teacher/9c520085257d14af",
   "role": "teacher",
-  "text": "voice note"
+  "text": "voice note",
+  "kind": "sentence"
  },
  {
   "id": "teacher/827416598c665637",
   "role": "teacher",
-  "text": "welcome"
+  "text": "welcome",
+  "kind": "word"
  },
  {
   "id": "teacher/12373055fa8d02e7",
   "role": "teacher",
-  "text": "as soon as possible"
+  "text": "as soon as possible",
+  "kind": "sentence"
  },
  {
   "id": "teacher/a321d0d72a698cf1",
   "role": "teacher",
-  "text": "be right back"
+  "text": "be right back",
+  "kind": "sentence"
  },
  {
   "id": "teacher/c1130828b8afbd3e",
   "role": "teacher",
-  "text": "laughing out loud"
+  "text": "laughing out loud",
+  "kind": "sentence"
  },
  {
   "id": "teacher/84a7cf832b830f9d",
   "role": "teacher",
-  "text": "for your information"
+  "text": "for your information",
+  "kind": "sentence"
  },
  {
   "id": "teacher/9debd26439d74b96",
   "role": "teacher",
-  "text": "estimated time of arrival"
+  "text": "estimated time of arrival",
+  "kind": "sentence"
  },
  {
   "id": "teacher/4da85927d08e21f9",
   "role": "teacher",
-  "text": "end of day"
+  "text": "end of day",
+  "kind": "sentence"
  },
  {
   "id": "teacher/fde7f06a492c8810",
   "role": "teacher",
-  "text": "by the way"
+  "text": "by the way",
+  "kind": "sentence"
  },
  {
   "id": "teacher/e3835d5e81ee7c0c",
   "role": "teacher",
-  "text": "safe for work"
+  "text": "safe for work",
+  "kind": "sentence"
  },
  {
   "id": "teacher/2b993dd07fb1e49e",
   "role": "teacher",
-  "text": "OK / okay"
+  "text": "OK / okay",
+  "kind": "sentence"
  },
  {
   "id": "teacher/c776fa9281f8a964",
   "role": "teacher",
-  "text": "thanks"
+  "text": "thanks",
+  "kind": "word"
  },
  {
   "id": "teacher/4b4d3e3d9926a737",
   "role": "teacher",
-  "text": "No worries"
+  "text": "No worries",
+  "kind": "sentence"
  },
  {
   "id": "teacher/5411c98f5a5c33d9",
   "role": "teacher",
-  "text": "Heads up"
+  "text": "Heads up",
+  "kind": "sentence"
  },
  {
   "id": "teacher/7c0be86b7b6616ed",
   "role": "teacher",
-  "text": "Catch you later"
+  "text": "Catch you later",
+  "kind": "sentence"
  }
 ]
