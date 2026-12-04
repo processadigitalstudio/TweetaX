@@ -30,7 +30,7 @@ window.UNIT = {
     { group: "vg", label: "Vocabulary & Grammar", pct: 10, basis: "completion" },
     { group: "guided", label: "Guided Practice", pct: 5, basis: "completion" },
     { group: "sim", label: "AI Simulation", pct: 25, basis: "performance" },
-    { group: "quiz", label: "Micro Quiz", pct: 30, basis: "performance" }
+    { group: "quiz", label: "Unit Checkpoint", pct: 30, basis: "performance" }
   ],
 
   people: {
@@ -51,7 +51,7 @@ window.UNIT = {
       { id: "A01", type: "activation", title: "What do you already understand?", titleEs: "Selecciona las expresiones que ya entiendes.", minutes: 3,
         lo: ["LO1"], skill: "Activation", target: "Workplace greetings", category: "learning", mode: "learning", tier: "core", group: null,
         items: ["Good morning!", "Nice to meet you.", "I'm a student.", "I work in Marketing.", "Where are you from?", "Welcome to the team!"] },
-      { id: "A02", type: "video", title: "First day at Solara Logistics", minutes: 4,
+      { id: "A02", type: "video", title: "Unit Kickoff · First day at Solara Logistics", minutes: 4,
         lo: ["LO1", "LO2"], skill: "Listening", target: "Introductions in context", category: "learning", mode: "learning", tier: "core", group: null,
         scenes: [
           { bg: "reception", who: "narrator", text: "It's your first day at Solara Logistics, a shipping company in Cartagena." },
@@ -71,10 +71,20 @@ window.UNIT = {
     ] },
 
   /* ═════════════ B02 · UNDERSTAND · 25 min ═════════════ */
-  { id: "B02", n: 2, kind: "Understand", title: "Reading & listening", minutes: 25, focus: "Reading and listening comprehension",
-    intro: "Read Maya's email and listen to three voice notes. Each one has new information.", introEs: "Lee el correo de Maya y escucha tres notas de voz. Cada recurso tiene información nueva.",
+  { id: "B02", n: 2, kind: "Understand", title: "Key words, reading & listening", minutes: 25, focus: "Key words, reading and listening comprehension",
+    intro: "First learn six key words. Then read Maya's email and listen to three voice notes.", introEs: "Primero aprende seis palabras clave. Luego lee el correo de Maya y escucha tres notas de voz.",
     activities: [
-      { id: "A01", type: "mcq", title: "Before you read", titleEs: "Identifica remitente, destinatario y asunto.", minutes: 2,
+      { id: "A01", type: "keywords", title: "Key words", minutes: 3,
+        lo: ["LO4"], skill: "Vocabulary", target: "Key words for the email and the voice notes", category: "learning", mode: "learning", tier: "core", group: null,
+        words: [
+          { w: "manager", icon: "manager", def: "A person who leads a team.", es: "gerente / jefe(a)", ex: "Maya is the HR manager." },
+          { w: "accountant", icon: "accountant", def: "A person who checks a company's money.", es: "contador(a)", ex: "Ana is an accountant." },
+          { w: "sales representative", icon: "sales", def: "A person who sells products to customers.", es: "representante de ventas", ex: "Lucía is a sales representative." },
+          { w: "Operations", icon: "operations", def: "The team that organizes the work and the shipments.", es: "Operaciones", ex: "You are in Operations." },
+          { w: "Marketing", icon: "marketing", def: "The team that promotes the company's products.", es: "Mercadeo", ex: "Daniel is in Marketing." },
+          { w: "Finance", icon: "finance", def: "The team that takes care of the company's money.", es: "Finanzas", ex: "Ana is in Finance." }
+        ] },
+      { id: "A02", type: "mcq", title: "Before you read", minutes: 1,
         lo: ["LO4"], skill: "Reading", target: "Email format", category: "learning", mode: "learning", tier: "core", group: null,
         showEmail: true,
         items: [
@@ -82,23 +92,23 @@ window.UNIT = {
           { id: "I02", q: "Who is the recipient (To)?", options: ["You", "The team", "Maya Chen"], a: 0, fb: "The recipient is in the To line." },
           { id: "I03", q: "What is the subject?", options: ["New products", "Welcome to Solara Logistics!", "Team meeting"], a: 1, fb: "The subject is the title of the email." }
         ] },
-      { id: "A02", type: "mcq", title: "Reading check", titleEs: "Puedes consultar el correo mientras respondes.", minutes: 6,
+      { id: "A03", type: "mcq", title: "Reading check", minutes: 6,
         lo: ["LO4"], skill: "Reading", target: "Specific information", category: "assessment", mode: "assessment", tier: "core", group: "reading",
         showEmail: true, attempts: 2,
         items: [
           { id: "I01", q: "Why is Maya writing?", options: ["To welcome a new employee.", "To sell a product.", "To organize a meeting.", "To contact a customer."], a: 0, fb: "“Welcome to Solara Logistics. We are happy to have you on our team.”" },
           { id: "I02", q: "Which department are you in?", options: ["Marketing", "Finance", "Operations", "Sales"], a: 2, fb: "“You are in the Operations department.”" },
-          { id: "I03", q: "What is Lucía's job?", options: ["Accountant", "Sales representative", "Manager", "Intern"], a: 1, fb: "“Lucía Pérez is a sales representative.”" },
+          { id: "I03", q: "What is Lucía's job?", options: ["Accountant", "Sales representative", "Manager", "Marketing manager"], a: 1, fb: "“Lucía Pérez is a sales representative.”" },
           { id: "I04", q: "Which department is Ana in?", options: ["Sales", "Operations", "Marketing", "Finance"], a: 3, fb: "“Ana Torres is an accountant. She is in Finance.”" },
           { id: "I05", q: "What do you need to do before Friday?", options: ["Call a customer.", "Write a report.", "Introduce yourself in the team chat.", "Organize a meeting."], a: 2, fb: "“Please introduce yourself in the team chat before Friday.”" }
         ] },
-      { id: "A03", type: "directory", title: "Transfer · Complete the team directory", titleEs: "Completa el directorio con la información del correo.", minutes: 5,
+      { id: "A04", type: "directory", title: "Team directory", minutes: 3,
         lo: ["LO4"], skill: "Reading", target: "Information transfer", category: "formative", mode: "learning", tier: "core", group: null,
         jobs: ["operations coordinator", "marketing analyst", "sales representative", "accountant"],
         depts: ["Operations", "Marketing", "Sales", "Finance"],
         rows: [ { name: "Sam Ortiz", job: "operations coordinator", dept: "Operations" }, { name: "Daniel Brooks", job: "marketing analyst", dept: "Marketing" },
                 { name: "Lucía Pérez", job: "sales representative", dept: "Sales" }, { name: "Ana Torres", job: "accountant", dept: "Finance" } ] },
-      { id: "A04", type: "voicenotes", title: "Guided listening · Voice notes in #general", titleEs: "Aprendizaje: escucha las veces que quieras; la transcripción está disponible.", minutes: 4,
+      { id: "A05", type: "voicenotes", title: "Voice notes", minutes: 4,
         lo: ["LO4"], skill: "Listening", target: "Workplace introductions", category: "learning", mode: "learning", tier: "core", group: null,
         gist: { id: "I01", q: "What are the three people doing?", options: ["Selling products.", "Introducing themselves.", "Asking for help.", "Discussing a problem."], a: 1, fb: "They say their names and give information about themselves." },
         notes: [
@@ -106,9 +116,9 @@ window.UNIT = {
           { who: "lucia", text: "Hello! My name is Lucía Pérez. I'm from Medellín, but I live in Cartagena. Nice to meet you!" },
           { who: "ana", text: "Hi! This is Ana Torres. My office is on the third floor. See you later!" }
         ] },
-      { id: "A05", type: "listencheck", title: "Listening check", titleEs: "Evaluación: máximo 2 reproducciones por audio, sin transcripción.", minutes: 6,
+      { id: "A06", type: "listencheck", title: "Listening check", minutes: 6,
         lo: ["LO4"], skill: "Listening", target: "Specific information", category: "assessment", mode: "assessment", tier: "core", group: "listening",
-        attempts: 2, maxPlays: 2, notesFrom: "A04",
+        attempts: 2, maxPlays: 2, notesFrom: "A05",
         items: [
           { id: "I01", q: "Where is Sam's desk?", options: ["Next to your desk", "On the third floor", "In Marketing"], a: 0, fb: "Sam: “My desk is next to your desk.”" },
           { id: "I02", q: "When can you see Sam?", options: ["On Friday", "At the coffee break", "At lunch"], a: 1, fb: "Sam: “See you at the coffee break!”" },
@@ -117,7 +127,7 @@ window.UNIT = {
           { id: "I05", q: "Where is Ana's office?", options: ["On the first floor", "On the second floor", "On the third floor"], a: 2, fb: "Ana: “My office is on the third floor.”" },
           { id: "I06", q: "How does Ana say goodbye?", options: ["See you later!", "Good night!", "Welcome!"], a: 0, fb: "Ana: “See you later!”" }
         ] },
-      { id: "A06", type: "discrimination", title: "Sound check · Which one do you hear?", titleEs: "Refuerzo opcional: discriminación auditiva.", minutes: 2,
+      { id: "A07", type: "discrimination", title: "Sound check", minutes: 2,
         lo: ["LO4"], skill: "Listening", target: "Contractions with be", category: "learning", mode: "learning", tier: "reinforcement", group: null,
         items: [ { id: "I01", say: "I'm Sam.", options: ["I'm Sam.", "He's Sam."] }, { id: "I02", say: "She's an accountant.", options: ["She's an accountant.", "He's an accountant."] },
                  { id: "I03", say: "We're in Sales.", options: ["We're in Sales.", "They're in Sales."] }, { id: "I04", say: "You're new here.", options: ["You're new here.", "We're new here."] } ] }
@@ -140,9 +150,15 @@ window.UNIT = {
           ["Marketing", "Mercadeo", "The team that promotes products.", "She's in Marketing."],
           ["Sales", "Ventas", "The team that sells products.", "He's in Sales."],
           ["Finance", "Finanzas", "The team that checks the company's money.", "We're in Finance."],
-          ["Operations", "Operaciones", "The team that organizes the work and the shipments.", "I'm in Operations."]
-        ],
-        receptive: ["assistant", "engineer", "Information Technology (IT)", "Customer Service", "department", "coworker", "team"] },
+          ["Operations", "Operaciones", "The team that organizes the work and the shipments.", "I'm in Operations."],
+          ["assistant", "asistente", "A person who helps another person with the work.", "She's an assistant."],
+          ["engineer", "ingeniero(a)", "A person who designs and builds things.", "He's an engineer."],
+          ["Information Technology (IT)", "Tecnología de la información / sistemas", "The team that takes care of computers and systems.", "I'm in IT."],
+          ["Customer Service", "Servicio al cliente", "The team that helps customers.", "She's in Customer Service."],
+          ["department", "departamento / área", "A part of a company.", "Which department are you in?"],
+          ["coworker", "compañero(a) de trabajo", "A person who works with you.", "He's my coworker."],
+          ["team", "equipo", "A group of people who work together.", "Welcome to the team!"]
+        ] },
       { id: "A02", type: "match", title: "Vocabulary · Association", titleEs: "2. Asocia cada palabra con su definición.", minutes: 3,
         lo: ["LO3"], skill: "Vocabulary", target: "Job definitions", category: "learning", mode: "learning", tier: "core", group: "vg",
         options: ["A person who leads a team.", "A person who checks a company's money.", "A person who works and learns in a company for a short time.", "A person who sells products."],
@@ -156,24 +172,53 @@ window.UNIT = {
                  { id: "I04", s: "Maya leads the HR team. She's a ___.", a: ["manager"], hint: "m______" } ] },
       { id: "A04", type: "grammar", title: "Grammar · The verb to be", minutes: 4,
         lo: ["LO1", "LO2"], skill: "Grammar", target: "to be: affirmative, negative, questions", category: "learning", mode: "learning", tier: "core", group: "vg",
-        html: `<div class="gr-grid">
-          <div class="gr-card"><h4>Use</h4><p><i>To be</i> expresses identity, job, origin, place or state.</p>
-            <table class="gr-t"><tr><td>I</td><td><b>am</b> → I'm</td></tr><tr><td>You / We / They</td><td><b>are</b> → you're, we're, they're</td></tr><tr><td>He / She / It</td><td><b>is</b> → he's, she's, it's</td></tr></table></div>
-          <div class="gr-card"><h4>Form</h4>
-            <p><b>+</b> subject + be + complement<br><i>She is in Sales.</i></p>
-            <p><b>−</b> subject + be + not + complement<br><i>She is not (isn't) in Sales.</i></p>
-            <p><b>?</b> be + subject + complement?<br><i>Is she in Sales? — Yes, she is. / No, she isn't.</i></p></div></div>` },
-      { id: "A05", type: "builder", title: "Grammar builder", titleEs: "Elige sujeto, complemento y tipo de oración. Observa cómo cambia.", minutes: 3,
+        checklist: ["I know when we use to be.", "I know am / is / are for each pronoun.", "I can make affirmative (+), negative (−) and question (?) sentences.", "I know the short forms: I'm, she's, isn't, aren't."],
+        html: `<div class="gr-wrap">
+          <div class="gr-card"><h4>When do we use <i>to be</i>?</h4>
+            <p>We use <b>to be</b> to say who a person is, their job, where they are from, where they are and how they are.</p>
+            <div class="ex-row"><span>I <b>am</b> Alex.</span><span>She <b>is</b> an accountant.</span><span>We <b>are</b> from Colombia.</span><span>He <b>is</b> in Marketing.</span></div></div>
+          <div class="gr-card"><h4>Pronoun + verb</h4>
+            <table class="gr-t"><thead><tr><th>Pronoun</th><th>Verb</th><th>Short form</th><th>Example</th></tr></thead><tbody>
+              <tr><td>I</td><td><b>am</b></td><td>I'm</td><td>I'm a manager.</td></tr>
+              <tr><td>you</td><td><b>are</b></td><td>you're</td><td>You're new here.</td></tr>
+              <tr><td>he</td><td><b>is</b></td><td>he's</td><td>He's from Toronto.</td></tr>
+              <tr><td>she</td><td><b>is</b></td><td>she's</td><td>She's in Finance.</td></tr>
+              <tr><td>it</td><td><b>is</b></td><td>it's</td><td>It's a big company.</td></tr>
+              <tr><td>we</td><td><b>are</b></td><td>we're</td><td>We're coworkers.</td></tr>
+              <tr><td>they</td><td><b>are</b></td><td>they're</td><td>They're in Sales.</td></tr></tbody></table>
+            <p class="note">A name or a noun works like a pronoun: <i>Maya</i> = she → <b>is</b>. <i>Sam and Daniel</i> = they → <b>are</b>.</p></div>
+          <div class="gr-card"><h4>Three forms</h4>
+            <div class="form f-pos"><span class="mk">+</span><div><b>Affirmative</b><div class="fm">pronoun + <u>verb</u> + complement</div><i>She <b>is</b> in Sales.</i> → <i>She's in Sales.</i></div></div>
+            <div class="form f-neg"><span class="mk">−</span><div><b>Negative</b><div class="fm">pronoun + <u>verb</u> + <b>not</b> + complement</div><i>She <b>is not</b> in Sales.</i> → <i>She <b>isn't</b> in Sales.</i></div></div>
+            <div class="form f-q"><span class="mk">?</span><div><b>Question</b><div class="fm"><u>verb</u> + pronoun + complement?</div><i><b>Is</b> she in Sales?</i> — Yes, she <b>is</b>. / No, she <b>isn't</b>.</div></div></div>
+          <div class="gr-card"><h4>Short forms (contractions)</h4>
+            <table class="gr-t"><tbody>
+              <tr><td>I am → <b>I'm</b></td><td>I am not → <b>I'm not</b></td></tr>
+              <tr><td>he is → <b>he's</b></td><td>he is not → <b>he isn't</b> / he's not</td></tr>
+              <tr><td>we are → <b>we're</b></td><td>we are not → <b>we aren't</b> / we're not</td></tr></tbody></table>
+            <p class="note">Short forms are normal in speaking and in work chats. In questions we do not use them: <i>Are you new here?</i> (not <s>You're new here?</s> as a question with the verb first).</p></div></div>` },
+      { id: "A05", type: "builder", title: "Grammar builder", minutes: 3,
         lo: ["LO1", "LO2"], skill: "Grammar", target: "to be transformations", category: "learning", mode: "learning", tier: "core", group: "vg",
-        subjects: ["I", "You", "He", "She", "We", "They"], complements: ["in Marketing", "from Colombia", "new here", "at work", "in Operations"] },
+        pronouns: [["I", "am", "I'm", "I'm not"], ["You", "are", "You're", "You aren't"], ["He", "is", "He's", "He isn't"], ["She", "is", "She's", "She isn't"], ["It", "is", "It's", "It isn't"], ["We", "are", "We're", "We aren't"], ["They", "are", "They're", "They aren't"]],
+        complements: [{ t: "an accountant", k: "job" }, { t: "a manager", k: "job" }, { t: "in Marketing", k: "place" }, { t: "in Operations", k: "place" }, { t: "from Colombia", k: "origin" }, { t: "new here", k: "state" }] },
       { id: "A06", type: "grammar", title: "Grammar · a / an and possessives", minutes: 3,
         lo: ["LO1", "LO2"], skill: "Grammar", target: "a/an + job; possessive adjectives", category: "learning", mode: "learning", tier: "core", group: "vg",
-        html: `<div class="gr-grid">
-          <div class="gr-card"><h4>a / an + job</h4><p>It depends on the first <b>sound</b>:</p><p><b>a</b> manager, <b>a</b> university student <span class="muted">(/juː/)</span><br><b>an</b> accountant, <b>an</b> intern, <b>an</b> HR manager <span class="muted">(/eɪtʃ/)</span></p>
-            <p class="note">No article with departments: <i>I'm in Marketing.</i></p></div>
-          <div class="gr-card"><h4>Possessive adjectives</h4><table class="gr-t"><tr><td>I → <b>my</b></td><td>you → <b>your</b></td></tr><tr><td>he → <b>his</b></td><td>she → <b>her</b></td></tr></table>
-            <p><i>My name is Sam. Her department is Sales.</i></p>
-            <p class="note"><b>Extension:</b> we → <b>our</b>, they → <b>their</b>. <i>Our office is in Cartagena.</i></p></div></div>` },
+        checklist: ["I know when to use a and an.", "I know my, your, his and her.", "I know that departments do not use a / an."],
+        html: `<div class="gr-wrap">
+          <div class="gr-card"><h4>a / an + job</h4><p>It depends on the first <b>sound</b>, not the first letter.</p>
+            <table class="gr-t"><tbody>
+              <tr><td><b>a</b></td><td>manager · sales representative · university student <span class="muted">(sounds like “you”)</span></td></tr>
+              <tr><td><b>an</b></td><td>accountant · intern · analyst · HR manager <span class="muted">(sounds like “eitch”)</span></td></tr></tbody></table>
+            <p class="note">No article with departments: <i>I'm in Marketing.</i> / <i>She's in Finance.</i></p></div>
+          <div class="gr-card"><h4>Possessive adjectives</h4>
+            <table class="gr-t"><thead><tr><th>Pronoun</th><th>Possessive</th><th>Example</th></tr></thead><tbody>
+              <tr><td>I</td><td><b>my</b></td><td>My name is Sam.</td></tr>
+              <tr><td>you</td><td><b>your</b></td><td>Your desk is here.</td></tr>
+              <tr><td>he</td><td><b>his</b></td><td>His department is Marketing.</td></tr>
+              <tr><td>she</td><td><b>her</b></td><td>Her office is on the third floor.</td></tr>
+              <tr><td>we</td><td><b>our</b></td><td>Our company is in Cartagena.</td></tr>
+              <tr><td>they</td><td><b>their</b></td><td>Their team is new.</td></tr></tbody></table>
+            <p class="note">Possessives go before a noun and do not change: <i>my manager, my managers</i>.</p></div></div>` },
       { id: "A07", type: "gapfill", title: "Controlled practice", titleEs: "Puedes repetir sin penalización.", minutes: 4,
         lo: ["LO1", "LO2", "LO3"], skill: "Grammar", target: "to be, a/an, possessives", category: "formative", mode: "learning", tier: "core", group: "vg",
         items: [
@@ -228,7 +273,7 @@ window.UNIT = {
           { id: "I02", who: "daniel", msg: "Which department are you in?", options: ["I'm from Cartagena.", "I'm in Operations.", "Yes, I am."], a: 1 },
           { id: "I03", who: "lucia", msg: "Where are you from?", options: ["I'm a manager.", "I'm in Finance.", "I'm from Sincelejo."], a: 2 }
         ] },
-      { id: "A02", type: "fixdoc", title: "Fix the employee directory", titleEs: "Cada línea tiene un error. Toca la palabra incorrecta y corrígela.", minutes: 5,
+      { id: "A02", type: "fixdoc", title: "Correct the mistakes in the directory", titleEs: "Cada línea tiene un error. Toca la palabra incorrecta y corrígela.", minutes: 5,
         lo: ["LO2"], skill: "Grammar", target: "Error correction", category: "formative", mode: "learning", tier: "core", group: "guided",
         lines: [
           { id: "I01", s: "Maya Chen are the HR manager.", wrong: 2, options: ["is", "am", "be"], a: "is" },
@@ -257,7 +302,7 @@ window.UNIT = {
     activities: [
       { id: "A01", type: "simulation", title: "Mission · Meet Sam", minutes: 20,
         lo: ["LO1", "LO2", "LO3"], skill: "Written interaction", target: "Introductions; questions; introducing others", category: "assessment", mode: "assessment", tier: "core", group: "sim",
-        bot: "e1u1-sam", who: "sam", maxTurns: 10, rubric: "sim",
+        bot: "e1u1-sam", who: "sam", maxTurns: 20, rubric: "sim",
         workspace: { name: "Solara Logistics", channels: ["#general", "#operations", "#coffee-break"], dms: ["sam", "maya", "daniel"] },
         opening: "Hi! Welcome to Solara. Are you new here? ",
         mission: [
@@ -296,10 +341,10 @@ window.UNIT = {
     ] },
 
   /* ═════════════ B07 · CHECK YOUR LEARNING · 10 min ═════════════ */
-  { id: "B07", n: 7, kind: "Check Your Learning", title: "Micro quiz & self-assessment", minutes: 10, focus: "Micro Quiz, feedback and self-assessment",
+  { id: "B07", n: 7, kind: "Check Your Learning", title: "Unit Checkpoint & self-assessment", minutes: 10, focus: "Unit Checkpoint, feedback and self-assessment",
     intro: "Show what you learned. You have 2 attempts; your best result counts.", introEs: "Demuestra lo que aprendiste. Tienes 2 intentos; cuenta el mejor resultado.",
     activities: [
-      { id: "A01", type: "quiz", title: "Micro Quiz · 15 questions", minutes: 8,
+      { id: "A01", type: "quiz", title: "Unit Checkpoint · 15 questions", minutes: 8,
         lo: ["LO1", "LO2", "LO3", "LO4", "LO5"], skill: "Mixed", target: "Unit language", category: "assessment", mode: "assessment", tier: "core", group: "quiz",
         attempts: 2,
         blueprint: { grammar: 5, vocabulary: 3, functional: 3, error: 2, applied: 2 },
@@ -348,4 +393,45 @@ window.UNIT = {
     frames: ["My name is", "I'm a / an", "I'm from", "I'm interested in"],
     note: "This is a preparation activity. Your final integrated project will be developed with your teacher."
   }
+
+
+/* Instrucciones y títulos que ve el estudiante. Los códigos, LO, modo y categoría
+   quedan solo en los datos (se ven con ?dev=1). Cada instrucción: chip (qué tipo de
+   tarea), en (inglés), es (botón ES), ejemplo y lista "Include". */
+,instr: {
+  "B01-A01": { title: "What do you know?", chip: "Choose", en: "Tap the expressions you already understand. There are no wrong answers.", es: "Toca las expresiones que ya entiendes. No hay respuestas incorrectas." },
+  "B01-A02": { title: "Unit Kickoff", chip: "Watch", en: "Watch the video. It shows your first day at Solara Logistics.", es: "Mira el video. Muestra tu primer día en Solara Logistics." },
+  "B01-A03": { title: "What did you understand?", chip: "Choose", en: "Choose the correct answer.", es: "Elige la respuesta correcta." },
+  "B02-A01": { title: "Key words", chip: "Learn", en: "Learn six key words. Listen to each word and read the meaning. You need them for the email and the voice notes.", es: "Aprende seis palabras clave. Escucha cada palabra y lee el significado. Las necesitas para el correo y las notas de voz." },
+  "B02-A02": { title: "Before you read", chip: "Choose", en: "Look at the email. Choose the correct answer for each question.", es: "Mira el correo. Elige la respuesta correcta en cada pregunta." },
+  "B02-A03": { title: "Reading check", chip: "Choose", en: "Read Maya's email. Choose the correct answer. You can look at the email while you answer.", es: "Lee el correo de Maya. Elige la respuesta correcta. Puedes mirar el correo mientras respondes." },
+  "B02-A04": { title: "Team directory", chip: "Complete", en: "Complete the team directory with the information from the email. Choose a job and a department for each person.", es: "Completa el directorio con la información del correo. Elige el cargo y el área de cada persona.", example: "Maya Chen · HR manager · Human Resources" },
+  "B02-A05": { title: "Voice notes", chip: "Listen", en: "Listen to the three voice notes. You can listen as many times as you want and read the transcript. Then answer the question.", es: "Escucha las tres notas de voz. Puedes escuchar las veces que quieras y leer la transcripción. Luego responde la pregunta." },
+  "B02-A06": { title: "Listening check", chip: "Listen", en: "Listen to each voice note. You can play each one two times. There is no transcript. Then choose the correct answers.", es: "Escucha cada nota de voz. Puedes reproducir cada una dos veces. No hay transcripción. Luego elige las respuestas correctas." },
+  "B02-A07": { title: "Sound check", chip: "Listen", en: "Press play. Choose the sentence you hear.", es: "Presiona play. Elige la oración que escuchas." },
+  "B03-A01": { title: "Job and department words", chip: "Learn", en: "Tap a card to see the meaning and an example. Press the speaker to listen.", es: "Toca una tarjeta para ver el significado y un ejemplo. Presiona el altavoz para escuchar." },
+  "B03-A02": { title: "Match the words", chip: "Match", en: "Match each word with its definition. Choose from the list.", es: "Une cada palabra con su definición. Elige de la lista." },
+  "B03-A03": { title: "Complete the sentences", chip: "Write", en: "Read each sentence. Type the missing word. The first letter is a clue.", es: "Lee cada oración. Escribe la palabra que falta. La primera letra es una pista.", example: "Pedro makes ads for the company. He's in Marketing." },
+  "B03-A04": { title: "The verb to be", chip: "Read", en: "Read the explanation. Look at the three forms: affirmative (+), negative (−) and question (?).", es: "Lee la explicación. Mira las tres formas: afirmativa (+), negativa (−) y pregunta (?)." },
+  "B03-A05": { title: "Grammar builder", chip: "Build", en: "Choose a pronoun, a complement and a form. Look at how the verb to be changes.", es: "Elige un pronombre, un complemento y una forma. Mira cómo cambia el verbo to be." },
+  "B03-A06": { title: "A / an and possessives", chip: "Read", en: "Read the explanation about a / an and my, your, his, her.", es: "Lee la explicación sobre a / an y my, your, his, her." },
+  "B03-A07": { title: "Practice: to be, a / an, my / your", chip: "Choose", en: "Choose the correct word to complete each sentence.", es: "Elige la palabra correcta para completar cada oración.", example: "She ___ in Sales. → is" },
+  "B03-A08": { title: "Make it negative", chip: "Write", en: "Rewrite each sentence as a negative sentence. Start with a capital letter and end with a period.", es: "Reescribe cada oración en negativo. Empieza con mayúscula y termina con punto.", example: "He is in Marketing. → He isn't in Marketing." },
+  "B03-A09": { title: "Useful expressions", chip: "Listen", en: "Listen to the expressions and the model dialogue.", es: "Escucha las expresiones y el diálogo modelo." },
+  "B03-A10": { title: "Choose the right expression", chip: "Choose", en: "Read the situation. Choose the best expression.", es: "Lee la situación. Elige la mejor expresión." },
+  "B03-A11": { title: "Say it clearly", chip: "Speak", en: "Listen to each word or sentence. Then record yourself and listen to your voice.", es: "Escucha cada palabra u oración. Luego grábate y escucha tu voz." },
+  "B04-A01": { title: "Team chat", chip: "Choose", en: "Your coworkers write to you in the team chat. Choose the best reply for each message.", es: "Tus compañeros te escriben en el chat del equipo. Elige la mejor respuesta para cada mensaje.", example: "“Good morning!” → “Good morning! How are you?”" },
+  "B04-A02": { title: "Correct the mistakes", chip: "Correct", en: "Each line of the directory has one mistake. Tap the wrong word. Then choose the correct word.", es: "Cada línea del directorio tiene un error. Toca la palabra incorrecta. Luego elige la correcta.", example: "“Pedro are a manager.” → are → is" },
+  "B04-A03": { title: "Build a conversation", chip: "Drag", en: "Put the conversation in the correct order. Drag each message to a chat bubble, or tap a message to place it.", es: "Pon la conversación en el orden correcto. Arrastra cada mensaje a una burbuja del chat, o toca un mensaje para colocarlo." },
+  "B04-A04": { title: "Introduce a coworker", chip: "Write · Speak", en: "Use the card to introduce a coworker. First write the sentences. Then say them out loud.", es: "Usa la ficha para presentar a un compañero. Primero escribe las oraciones. Luego dilas en voz alta.", example: "This is Maya Chen. She's an HR manager. She's from Cartagena." },
+  "B05-A01": { title: "Coffee break with Sam", chip: "Chat", en: "It's your coffee break. Chat with Sam in English. Complete the mission on the right.", es: "Es tu pausa del café. Conversa con Sam en inglés. Cumple la misión de la derecha." },
+  "B06-A01": { title: "Post in #general", chip: "Write", en: "Write a short message for the team chat. Use your own information.", es: "Escribe un mensaje corto para el chat del equipo. Usa tu propia información.", limit: "25–45 words",
+    include: ["A greeting", "Your name", "Your job or studies", "Where you are from", "A polite closing"],
+    example: "Hi everyone! I'm Carlos Ruiz. I'm an engineer in Finance. I'm from Bogotá. Nice to meet you!" },
+  "B06-A02": { title: "Introduce yourself to your team", chip: "Speak", en: "Introduce yourself to your team. Record your message and listen to it.", es: "Preséntate a tu equipo. Graba tu mensaje y escúchalo.", limit: "30–45 seconds",
+    include: ["Your name", "Your job or studies", "Your city or country", "Your department, if you have one", "A polite closing"],
+    example: "Hello! My name is Paula Mejía. I'm a student. I'm from Cali, Colombia. Nice to meet you!" },
+  "B07-A01": { title: "Unit Checkpoint", chip: "Choose", en: "Answer 15 questions. You have 2 attempts and your best score counts. You see your feedback when you finish.", es: "Responde 15 preguntas. Tienes 2 intentos y cuenta tu mejor resultado. Ves tu retroalimentación al terminar." },
+  "B07-A02": { title: "What can you do now?", chip: "Choose", en: "Choose how well you can do each thing now.", es: "Elige qué tan bien puedes hacer cada cosa ahora." }
+}
 };

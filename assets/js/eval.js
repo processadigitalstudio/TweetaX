@@ -261,5 +261,57 @@
     };
   }
 
-  window.Evaluator = { evalChat, evalText, grammarCheck, isSpanish, findName, SamBot, DIMS, RUBRICS, SCALE, weighted };
+
+  /* ───────── Escritura: ortografía, mayúsculas y puntuación (reglas, sin IA) ───────── */
+  const WL = new Set(("a about above after again all also always am an and any are aren't as ask at away back bad be because been before best better big bit book both boss but by call can can't car card change check city class close coffee come company computer country day desk do does doesn't don't down each early easy email end english enjoy enough even evening every everyone everything excuse fast favorite feel few find fine finance first five floor food for four friday friend friends from front full fun get give go good goodbye great group guess guy had hard has have he he's hello help her here hers hi him his home hope hour house how hr i i'm if in information into is isn't it it's job just keep know last late later learn let like little live lives living long look lot love lunch make man many manager marketing maybe me meet meeting message minute monday money more morning most much must my name need never new next nice night no not now number of office often oh ok okay old on one only operations or other our out over part people person phone place please plan polite pretty problem product question quick quite read ready really right room sales same say see she she's should show small so some someone something sometimes soon sorry speak start still student study such sure take talk team tell than thank thanks that that's the their them then there they they're thing think this three thursday time to today together too town try tuesday two under until up us use very want was wasn't way we we're wednesday welcome well were what what's when where which who why will with without work working would write yes you you're your yourself accountant analyst assistant coordinator customer department departments engineer intern representative service technology human resources logistics shipping shipments products colleague coworker coworkers introduce introduced introduction professional business administration university degree career interested interesting nationality married single years old age birthday address lunchtime breakfast dinner weekend schedule agenda report presentation project client clients customers supplier sell sells selling buy buys organize organizes leads lead checks checked helps hires promotes promote studies studying student students teacher doctor nurse lawyer designer developer manager managers third second fifth sixth seventh eighth ninth tenth voice note notes chat channel post posted reply replied happy glad excited proud tired busy free available ready late early east west north south colombia colombian canada canadian toronto bogota medellin cartagena barranquilla sincelejo cali english spanish french german italian portuguese greetings regards sincerely dear best thanks cheers bye later soon tomorrow yesterday tonight morning afternoon evening wonderful amazing awesome cool super sweet lovely kind friendly helpful great fantastic perfect important easy difficult simple expensive cheap fast slow high low long short wide narrow open closed").split(/\s+/).filter(Boolean));
+  const NAMES = new Set("sam maya daniel lucia lucía ana alex carlos paula valentina andres camila laura sebastian mateo isabella santiago".split(" "));
+  function lev(a, b) {
+    const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9;
+    const d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]); for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[m][n];
+  }
+  function closest(w, pool) {
+    let best = null, bd = 9; const max = w.length <= 4 ? 1 : 2;
+    for (const x of pool) { if (Math.abs(x.length - w.length) > max) continue; const d = lev(w, x); if (d <= max && d < bd) { bd = d; best = x; } }
+    return best;
+  }
+  /* Solo avisa cuando la palabra no existe pero se parece mucho a una que sí: así casi no hay falsos positivos. */
+  function spellCheck(text, extra) {
+    const pool = extra ? [...WL, ...extra.map(x => x.toLowerCase())] : [...WL];
+    const out = []; const seen = new Set();
+    (text.match(/[A-Za-zÀ-ÿ']+/g) || []).forEach((t, i, all) => {
+      const w = t.toLowerCase().replace(/^'+|'+$/g, ""); if (w.length < 3 || WL.has(w) || NAMES.has(w) || seen.has(w) || /[À-ÿ]/.test(w)) return;
+      if (extra && extra.map(x => x.toLowerCase()).includes(w)) return;
+      const cap = /^[A-Z]/.test(t) && i > 0; /* palabra con mayúscula a mitad de frase: puede ser un nombre; solo se compara con departamentos y lugares */
+      const s = closest(w, cap ? DEPT_CAP.filter(x => x.length >= 5) : pool); if (s) { seen.add(w); out.push({ word: t, suggestion: s }); }
+    });
+    return out.slice(0, 4);
+  }
+  const DEPT_CAP = ["sales", "marketing", "finance", "operations", "toronto", "canada", "colombia", "cartagena", "medellín", "medellin", "barranquilla", "bogotá", "bogota", "english", "spanish", "monday", "tuesday", "wednesday", "thursday", "friday"];
+  /* Pistas de mecánica para una frase escrita (mayúsculas, punto final, I, nombres propios) */
+  function mechanics(raw, opts = {}) {
+    const t = (raw || "").trim(); const hints = []; if (!t) return hints;
+    if (/^[a-zà-ÿ]/.test(t)) hints.push("Start the sentence with a capital letter.");
+    if (opts.sentence !== false && !/[.!?]$/.test(t)) hints.push("End the sentence with a period (.) or a question mark (?).");
+    if (/(^|\s)i(\s|'|,|\.|$)/.test(t)) hints.push("Write the pronoun I with a capital letter.");
+    const lowers = DEPT_CAP.filter(w => new RegExp("(^|[^a-zà-ÿ])" + w + "([^a-zà-ÿ]|$)").test(t));
+    if (lowers.length) hints.push("Use a capital letter for names of departments, places, languages and days: " + lowers.slice(0, 2).map(w => w[0].toUpperCase() + w.slice(1)).join(", ") + ".");
+    return hints;
+  }
+
+  /* ───────── Revisión de mensajes antes de enviarlos al bot ───────── */
+  const BAD_EN = /\b(f+u+c+k+\w*|f[\*@#]ck\w*|sh[i1]t\w*|bullsh[i1]t|b[i1]tch\w*|assh[o0]le\w*|dick\w*|cunt\w*|bastard\w*|slut\w*|wh[o0]re\w*|pussy|motherfuck\w*|wtf)\b/i;
+  const BAD_ES = /\b(puta\w*|puto\w*|mierda\w*|joder|jodido\w*|co[ñn]o|carajo|gonorrea\w*|hijueputa\w*|hijo de puta|malparid\w*|pendej\w*|culero|verga|cabr[oó]n)\b/i;
+  function screen(text) {
+    const t = (text || "").trim();
+    if (BAD_EN.test(t) || BAD_ES.test(t)) return { type: "profanity", reply: "Hmm, we don't use that kind of language at work. Let's keep it professional, please. You can say: “Nice to meet you!” or “Where are you from?”", tip: "Professional English: avoid strong words at work." };
+    const ws = (t.match(/[A-Za-zÀ-ÿ]+/g) || []);
+    const letters = (t.match(/[A-Za-zÀ-ÿ]/g) || []).length;
+    const noVowel = (ws.length && ws.every(w => w.length >= 4 && !/[aeiouyáéíóú]/i.test(w))) || ws.some(w => w.length >= 5 && /[^aeiouyáéíóú]{5,}/i.test(w) && !WL.has(w.toLowerCase()));
+    if (!ws.length || letters / Math.max(1, t.length) < 0.4 || /(.)\1{3,}/.test(t) || noVowel) return { type: "gibberish", reply: "Sorry, I didn't understand that. Can you write it again in English?" };
+    return { type: "ok" };
+  }
+
+  window.Evaluator = { evalChat, evalText, grammarCheck, isSpanish, findName, SamBot, DIMS, RUBRICS, SCALE, weighted, spellCheck, mechanics, screen, closest, lev };
 })();

@@ -1,67 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#1F2433">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="robots" content="noindex, nofollow">
 <title>TweetaX · Business English Foundations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="assets/css/tweetax.css?v=202612022259">
+<link rel="stylesheet" href="assets/css/tweetax.css?v=202612041200">
+<link rel="stylesheet" href="assets/css/v2.css?v=202612041200">
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="assets/js/config.js?v=202612022259"></script>
-<script src="assets/js/common.js?v=202612022259"></script>
-<script src="assets/js/store.js?v=202612022259"></script>
-<script src="assets/js/eval.js?v=202612022259"></script>
-<script src="assets/js/ai.js?v=202612022259"></script>
-<script src="assets/js/units/e1u1.js?v=202612022259"></script>
-<script src="assets/js/report.js?v=202612022259"></script>
+<script src="assets/js/config.js?v=202612041200"></script>
+<script src="assets/js/common.js?v=202612041200"></script>
+<script src="assets/js/store.js?v=202612041200"></script>
+<script src="assets/js/eval.js?v=202612041200"></script>
+<script src="assets/js/ai.js?v=202612041200"></script>
+<script src="assets/js/units/e1u1.js?v=202612041200"></script>
+<script src="assets/js/report.js?v=202612041200"></script>
 <script>
 (function () {
-  const { h, fmtMin } = UI; const U = window.UNIT; const C = window.TWEETAX_CONFIG;
+  const { h, initials } = UI; const U = window.UNIT; const C = window.TWEETAX_CONFIG;
   document.body.prepend(UI.topbar("home", "Business English Foundations · Elective 1"));
   const get = k => Store.act(U.id, k);
   const core = Report.allActs(U).filter(x => x.a.tier === "core");
   const done = core.filter(x => get(x.key)).length;
   const pct = Math.round(100 * done / core.length);
-  const unitMin = U.totalMinutes * done / core.length;
+  const secs = Store.get(`units.${U.id}.seconds`, 0);
+  const tstr = s => { const m = Math.round(s / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`; };
+  const last = Store.get(`units.${U.id}.last`);
   const next = U.blocks.find(b => !b.activities.filter(a => a.tier === "core").every(a => get(Report.key(b, a))));
   const UNITS = ["Introductions at Work", "My Company", "Daily Routines", "The Office", "Professional Emails", "Schedules and Meetings", "Ordering Supplies", "Past Projects", "Skills and CV", "Plans and Goals", "Cover Letter", "Team Presentation"];
+  const COL = ["#13A0A8", "#5B5BD6", "#9B4FD8", "#EE8A2B", "#DE3F7B", "#1B86D9", "#2A9D8F", "#B5651D", "#7A5CFA", "#E4572E", "#3A86FF", "#475A6E"];
   const CHK = { 3: "Speaking checkpoint 1", 5: "Writing assessment 1", 6: "Speaking checkpoint 2", 9: "Speaking checkpoint 3", 11: "Writing assessment 2", 12: "Speaking checkpoint 4" };
-  const grid = h("div", { class: "units" });
+  const art = n => `<svg viewBox="0 0 200 92" preserveAspectRatio="xMidYMid slice"><circle cx="${150 - n * 6}" cy="20" r="46" fill="#fff" opacity=".16"/><circle cx="${40 + n * 7}" cy="96" r="52" fill="#000" opacity=".10"/><path d="M0 70 Q50 ${40 + n * 2} 100 64 T200 56 V92 H0z" fill="#fff" opacity=".14"/></svg>`;
+  const I = d => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const lock = I('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>');
+  const grid = h("div", { class: "unitpath" });
   UNITS.forEach((t, i) => {
-    const n = i + 1;
-    if (n === 1) grid.append(h("a", { class: "unit open", href: "unit.html" + (next ? "#" + next.id : "") }, h("span", { class: "tag" }, "Unit 1 · Open"), h("b", {}, t), h("span", {}, "A1 / A1+ · Coworkers"), h("div", { class: "st" }, h("div", { class: "bar" }, h("i", { style: `width:${pct}%` })), h("div", { style: "margin-top:4px" }, pct + "% complete"))));
-    else grid.append(h("div", { class: "unit lock" }, h("span", { class: "tag" }, "Unit " + n), h("b", {}, t), CHK[n] ? h("span", {}, CHK[n]) : h("span", {}, "Coworkers"), h("span", { class: "st" }, "Coming soon")));
+    const n = i + 1, c = COL[i];
+    if (n === 1) grid.append(h("a", { class: "ucard open", style: `--c1:${c}`, href: "unit.html" + (next ? "#" + next.id : "") },
+      h("div", { class: "cov" }, h("span", { class: "svgart", html: art(n) }), h("span", { class: "num" }, "1")), h("div", { class: "body" }, h("b", {}, t), h("span", {}, "Level A1 · Coworkers"), h("div", { class: "st" }, h("div", { class: "bar" }, h("i", { style: `width:${pct}%;background:${c}` })), h("div", { class: "small muted", style: "margin-top:4px" }, pct + "% complete")))));
+    else grid.append(h("div", { class: "ucard lock" + (CHK[n] ? " milestone" : ""), style: `--c1:${c}` }, h("div", { class: "cov" }, h("span", { class: "svgart", html: art(n) }), h("span", { class: "num" }, String(n))), h("span", { class: "lockico", html: lock }),
+      h("div", { class: "body" }, h("b", {}, t), h("span", {}, CHK[n] || "Coworkers"), h("span", { class: "st small muted" }, "Coming soon"))));
   });
   const g = Report.unitGrade(U, get);
   const comp = Report.competency(U, get);
-  const steps = U.blocks.map(b => { const ok = b.activities.filter(a => a.tier === "core").every(a => get(Report.key(b, a))); return h("div", { class: "mi" + (ok ? " done" : "") }, h("div", { class: "ck" }, ok ? "✓" : b.n), h("span", { style: "text-decoration:none" }, `${b.kind} · ${b.minutes} min`)); });
+  const detail = U.blocks.map((b, bi) => {
+    const cd = b.activities.filter(a => get(Report.key(b, a))).length; const col = UI.BLOCKS[bi].color;
+    return h("details", { class: "unit-row", style: `--bc:${col}` },
+      h("summary", {}, h("span", { class: "bi", style: `background:${col}`, html: UI.BLOCKS[bi].icon }), h("span", { class: "bt" }, b.kind), h("span", { class: "small muted" }, `${cd} of ${b.activities.length} done`), h("div", { class: "bbar" }, h("div", { class: "bar" }, h("i", { style: `width:${100 * cd / b.activities.length}%;background:${col}` })))),
+      h("div", { class: "acts" }, ...b.activities.map(a => { const k = Report.key(b, a); const ok = !!get(k); const ins = (U.instr || {})[k] || {};
+        return h("a", { class: "arow", href: `unit.html#${k}` }, h("span", {}, ins.title || a.title), h("span", { class: "chip sm" }, ins.chip || ""), h("span", { class: "status " + (ok ? "done" : "todo") }, ok ? "Done" : "To do")); })));
+  });
+  const first = C.studentName.split(" ")[0];
+  const stat = (color, ico, val, lbl) => h("div", { class: "stat" }, h("div", { class: "si", style: `background:${color}`, html: ico }), h("div", {}, h("div", { class: "sv" }, val), h("div", { class: "sl" }, lbl)));
+  document.getElementById("app").className = "wrap home";
   document.getElementById("app").append(
-    h("div", { class: "hero" },
-      h("div", {}, h("div", { class: "pill gold", style: "margin-bottom:10px" }, "Elective 1 · Business English Foundations"),
-        h("h1", {}, `Welcome, ${C.studentName.split(" ")[0]}!`),
-        h("p", { style: "opacity:.85;max-width:520px" }, "It's your first day at Solara Logistics. Meet the team, introduce yourself and exchange basic professional information."),
-        h("a", { class: "btn gold", href: "unit.html" + (next ? "#" + next.id : "") }, done ? "Continue Unit 1 →" : "Start Unit 1 →")),
-      h("div", {}, h("div", { style: "font-size:14px;opacity:.85" }, `Unit 1 · ${fmtMin(unitMin)} of ${fmtMin(U.totalMinutes)} estimated`),
-        h("div", { class: "bar", style: "margin:10px 0 18px;height:12px" }, h("i", { style: `width:${Math.max(1, pct)}%` })),
-        h("div", { style: "font-size:13px;opacity:.75" }, "Unit grade"), h("div", { style: "font-size:24px;font-weight:700;font-family:var(--font-h)" }, g.complete ? `${g.grade.toFixed(1)} / 5.0` : "In progress"),
-        h("div", { style: "font-size:12px;opacity:.7" }, "Suggested · your teacher validates it"))),
-    h("div", { class: "home-grid", style: "display:grid;grid-template-columns:1.6fr 1fr;gap:20px;margin-top:22px" },
-      h("div", { style: "display:flex;flex-direction:column;gap:20px" },
-        h("div", { class: "card pad" }, h("h3", {}, "Your units"), grid),
-        h("div", { class: "grid2" },
-          h("a", { class: "card pad", href: "project-lab.html", style: "text-decoration:none;color:inherit" }, h("div", { class: "pill gold" }, "Resource center"), h("h3", { style: "margin-top:8px" }, "Project Lab"), h("p", { class: "muted small" }, "Guides, models, templates and language for your integrated project. You develop it with your teacher.")),
-          h("div", { class: "card pad" }, h("div", { class: "pill" }, "Independent module"), h("h3", { style: "margin-top:8px" }, "GEP Preparation"), h("p", { class: "muted small" }, "Exam practice included in your autonomous hours. It does not count in the Business English grade."), h("span", { class: "small muted" }, "Coming soon")))),
-      h("div", { style: "display:flex;flex-direction:column;gap:20px" },
-        h("div", { class: "card pad" }, h("h3", {}, "Unit 1 · your path"), ...steps),
-        h("div", { class: "card pad" }, h("h3", {}, "Your learning outcomes"),
-          ...Object.entries(comp).map(([lo, c]) => h("div", { class: "crit", style: "grid-template-columns:150px 1fr 60px" }, h("span", { class: "small" }, `${lo} · ${U.outcomes[lo].short}`), c.sufficient ? h("div", { class: "bar" }, h("i", { style: `width:${c.value * 100}%` })) : h("span", { class: "small muted" }, "Not enough evidence yet"), h("b", { class: "small" }, c.sufficient ? Math.round(c.value * 100) + "%" : "—"))),
-          h("p", { class: "small muted", style: "margin-top:8px" }, AI.label())))));
-  if (innerWidth < 980) document.querySelector(".home-grid").style.gridTemplateColumns = "1fr";
+    h("div", { class: "path-hero" },
+      h("div", { class: "continue" },
+        h("div", { class: "pill gold", style: "width:max-content" }, "My Path · Elective 1"),
+        h("h1", {}, done ? `Welcome back, ${first}!` : `Welcome, ${first}!`),
+        h("p", {}, "It's your first day at Solara Logistics. Meet the team, introduce yourself and exchange basic professional information."),
+        h("a", { class: "btn", href: "unit.html" + (last ? `#${U.blocks[last.b].id}` : next ? "#" + next.id : "") }, done ? "Continue Unit 1  →" : "Start Unit 1  →")),
+      h("div", { class: "stats" },
+        stat("#13A0A8", I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), secs ? tstr(secs) : "0 min", "Total time in Unit 1"),
+        stat("#9B4FD8", I('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), `${done} / ${core.length}`, "Activities completed"),
+        stat("#EE8A2B", I('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'), g.complete ? `${g.grade.toFixed(1)} / 5.0` : "In progress", "Suggested grade · your teacher confirms"))),
+    h("div", { class: "path-h" }, h("h2", { style: "margin:0" }, "Your units"), h("span", { class: "muted small" }, "12 units · 4 checkpoints")),
+    grid,
+    h("div", { class: "detail" }, h("div", { class: "path-h", style: "margin-top:0" }, h("h2", { style: "margin:0" }, "Unit 1 · step by step")), ...detail),
+    h("div", { class: "grid2", style: "margin-top:22px" },
+      h("div", { class: "card pad" }, h("h3", {}, "Your learning outcomes"),
+        ...Object.entries(comp).map(([lo, c]) => h("div", { class: "crit", style: "grid-template-columns:150px 1fr 60px" }, h("span", { class: "small" }, `${lo} · ${U.outcomes[lo].short}`), c.sufficient ? h("div", { class: "bar" }, h("i", { style: `width:${c.value * 100}%` })) : h("span", { class: "small muted" }, "Not enough evidence yet"), h("b", { class: "small" }, c.sufficient ? Math.round(c.value * 100) + "%" : "—"))),
+        h("p", { class: "small muted", style: "margin-top:8px" }, AI.label())),
+      h("div", { style: "display:grid;gap:14px" },
+        h("a", { class: "card pad", href: "project-lab.html", style: "text-decoration:none;color:inherit" }, h("div", { class: "pill gold" }, "Resource center"), h("h3", { style: "margin-top:8px" }, "Project Lab"), h("p", { class: "muted small" }, "Guides, models, templates and language for your integrated project.")),
+        h("div", { class: "card pad" }, h("div", { class: "pill" }, "Independent module"), h("h3", { style: "margin-top:8px" }, "GEP Preparation"), h("p", { class: "muted small" }, "Exam practice for your autonomous hours. It does not count in the Business English grade."), h("span", { class: "small muted" }, "Coming soon")))));
   document.getElementById("app").after(UI.footer());
 })();
 </script>

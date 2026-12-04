@@ -9,8 +9,8 @@
   function unitGrade(U, get) {
     const acts = allActs(U);
     const perf = {
-      reading: () => { const r = get("B02-A02"); return r ? r.score / r.max : null; },
-      listening: () => { const r = get("B02-A05"); return r ? r.score / r.max : null; },
+      reading: () => { const r = get("B02-A03"); return r ? r.score / r.max : null; },
+      listening: () => { const r = get("B02-A06"); return r ? r.score / r.max : null; },
       sim: () => { const r = get("B05-A01"); return r ? r.grade / 5 : null; },
       quiz: () => { const r = get("B07-A01"); return r ? r.score / r.max : null; }
     };
@@ -32,7 +32,7 @@
   function pct(list) { return list.length ? list.filter(Boolean).length / list.length : null; }
 
   function competency(U, get) {
-    const quiz = get("B07-A01"), read = get("B02-A02"), listen = get("B02-A05"), sim = get("B05-A01");
+    const quiz = get("B07-A01"), read = get("B02-A03"), listen = get("B02-A06"), sim = get("B05-A01");
     const wr = get("B06-A01"), sp = get("B06-A02"), intro = get("B04-A04"), self = (get("B07-A02") || {}).answers || {};
     const bestItems = r => r && r.attempts ? (r.attempts.slice().sort((x, y) => y.score - x.score)[0] || {}).items || [] : [];
     const qItems = bestItems(quiz);
@@ -42,7 +42,7 @@
     Object.keys(U.outcomes).forEach(lo => {
       const ev = {};
       const q = qItems.filter(i => i.lo === lo);
-      if (q.length >= 2) ev.recognition = { value: pct(q.map(i => i.ok)), source: `Micro Quiz (${q.length} items)` };
+      if (q.length >= 2) ev.recognition = { value: pct(q.map(i => i.ok)), source: `Unit Checkpoint (${q.length} items)` };
       if (lo === "LO4") {
         const items = [...bestItems(read), ...bestItems(listen)];
         if (items.length) ev.comprehension = { value: pct(items.map(i => i.ok)), source: "Reading & Listening checks" };
@@ -52,7 +52,7 @@
         if (pts.length) ev.interaction = { value: pct(pts.map(m => !!simMission[m.id])), source: "AI Simulation (written)", supported: !!sim.supported };
       }
       if (lo === "LO1") {
-        const prods = [wr && wr.grade / 5, sp && sp.grade / 5].filter(x => x != null);
+        const prods = [wr && wr.grade / 5, sp && sp.grade != null && sp.grade / 5].filter(x => x != null);
         if (prods.length) ev.production = { value: prods.reduce((a, b) => a + b, 0) / prods.length, source: [wr ? "Writing" : null, sp ? "Speaking" : null].filter(Boolean).join(" + ") + " (formative)" };
       }
       if (lo === "LO2" && intro) {

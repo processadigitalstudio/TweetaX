@@ -60,7 +60,7 @@
   }
   function topbar(active, crumb) {
     const nav = h("nav", {},
-      h("a", { href: "index.html", class: active === "home" ? "on" : "" }, "My course"),
+      h("a", { href: "index.html", class: active === "home" ? "on" : "" }, "My Path"),
       h("a", { href: "project-lab.html", class: active === "lab" ? "on" : "" }, "Project Lab"),
       h("a", { href: "teacher.html", class: active === "teacher" ? "on" : "" }, "Panel docente"),
       h("a", { href: "about.html", class: active === "about" ? "on" : "" }, "Para instituciones"),
@@ -84,5 +84,44 @@
     text: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>',
     full: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M5 5h5v2H7v3H5zm9 0h5v5h-2V7h-3zM5 14h2v3h3v2H5zm12 3v-3h2v5h-5v-2z"/></svg>'
   };
-  window.UI = { ICON, h, esc, shuffle, speak, stopSpeak, toast, topbar, footer, initials, fmtMin };
+  /* Los 7 bloques: color propio + ícono de línea (el color nunca es la única señal: siempre hay ícono y nombre). */
+  const svg = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const BLOCKS = [
+    { kind: "Explore", color: "#13A0A8", icon: svg('<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/>') },
+    { kind: "Understand", color: "#5B5BD6", icon: svg('<path d="M4 5.5h6a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H4zM20 5.5h-6a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2h6z"/>') },
+    { kind: "Learn the Language", color: "#9B4FD8", icon: svg('<path d="M3 18l5-12 5 12M5 14h6"/><path d="M15 18v-5a3 3 0 0 1 6 0v5M15 15.5h6"/>') },
+    { kind: "Practice", color: "#EE8A2B", icon: svg('<path d="M4 20l1-4.2L16.5 4.3a1.6 1.6 0 0 1 2.3 0l.9.9a1.6 1.6 0 0 1 0 2.3L8.2 19z"/><path d="M14.5 6.5l3 3"/>') },
+    { kind: "Interact", color: "#DE3F7B", icon: svg('<path d="M4 5h16v11H10l-4.5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>') },
+    { kind: "Produce", color: "#1B86D9", icon: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>') },
+    { kind: "Check Your Learning", color: "#475A6E", icon: svg('<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.5 9"/>') }
+  ];
+  const dev = /[?&]dev=1/.test(location.search);
+
+  /* Concentración: pantalla completa (si el navegador la permite) y protecciones SOLO en evaluación. */
+  const Focus = {
+    supported: !!(document.documentElement.requestFullscreen),
+    isFull() { return !!document.fullscreenElement; },
+    enter() { try { return document.documentElement.requestFullscreen({ navigationUI: "hide" }); } catch (e) { return Promise.resolve(); } },
+    exit() { try { document.fullscreenElement && document.exitFullscreen(); } catch (e) {} }
+  };
+  const Guard = (() => {
+    let active = false, onFlag = () => {}; let shield, timer;
+    const mk = () => { if (shield) return shield; shield = h("div", { class: "shield hide", role: "alert" }, h("div", { class: "shield-box" }, h("b", {}, "Paused"), h("p", {}, "Return to this window to continue your graded activity."))); document.body.append(shield); return shield; };
+    const hideNow = (why) => { if (!active) return; mk().classList.remove("hide"); document.body.classList.add("blurred"); onFlag(why); };
+    const showAgain = () => { if (shield) shield.classList.add("hide"); document.body.classList.remove("blurred"); };
+    const block = e => { if (!active) return; if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; e.preventDefault(); };
+    document.addEventListener("visibilitychange", () => { if (document.hidden) hideNow("tab"); else showAgain(); });
+    window.addEventListener("blur", () => hideNow("blur"));
+    window.addEventListener("focus", showAgain);
+    ["contextmenu", "copy", "cut", "dragstart"].forEach(ev => document.addEventListener(ev, block));
+    document.addEventListener("keydown", e => { if (active && (e.ctrlKey || e.metaKey) && /^[ps]$/i.test(e.key)) e.preventDefault(); });
+    document.addEventListener("keyup", e => { if (active && e.key === "PrintScreen") { hideNow("screenshot"); try { navigator.clipboard.writeText(""); } catch (x) {} clearTimeout(timer); timer = setTimeout(showAgain, 1800); } });
+    return {
+      set(on, cb) { active = !!on; if (cb) onFlag = cb; document.body.classList.toggle("guarded", active); if (!active) showAgain(); }
+    };
+  })();
+
+  window.UI = { ICON, BLOCKS, h, esc, shuffle, speak, stopSpeak, toast, topbar, footer, initials, fmtMin, Focus, Guard, dev };
 })();
+
+try{ if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js"); }catch(e){}
